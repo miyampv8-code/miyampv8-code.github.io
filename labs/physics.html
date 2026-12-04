@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Physics Lab (មន្ទីរពិសោធន៍រូបវិទ្យា): free interactive physics experiments | CHHOYED</title>
+  <meta name="description" content="Free interactive physics experiments: projectile, pendulum, simple machines, engines, magnets, motors, circuits, waves and more. Works on phones. ពិសោធន៍រូបវិទ្យា។">
+  <link rel="canonical" href="https://miyampv8-code.github.io/labs/physics.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CHHOYED">
+  <meta property="og:title" content="Physics Lab (មន្ទីរពិសោធន៍រូបវិទ្យា): free interactive physics experiments | CHHOYED">
+  <meta property="og:description" content="Free interactive physics experiments: projectile, pendulum, simple machines, engines, magnets, motors, circuits, waves and more. Works on phones. ពិសោធន៍រូបវិទ្យា។">
+  <meta property="og:url" content="https://miyampv8-code.github.io/labs/physics.html">
+  <meta property="og:image" content="https://miyampv8-code.github.io/images/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Physics Lab (មន្ទីរពិសោធន៍រូបវិទ្យា): free interactive physics experiments | CHHOYED">
+  <meta name="twitter:description" content="Free interactive physics experiments: projectile, pendulum, simple machines, engines, magnets, motors, circuits, waves and more. Works on phones. ពិសោធន៍រូបវិទ្យា។">
+  <meta name="twitter:image" content="https://miyampv8-code.github.io/images/og-banner.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CHHOYED Physics Lab","url":"https://miyampv8-code.github.io/labs/physics.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true}</script>
+  <script>try { var t = localStorage.getItem("chhoyed-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t } catch (e) { }</script>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#5b3df5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Noto+Sans+Khmer:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/lab.css">
+  <style>
+    /* only what is special to the Physics Lab (colours and layout come from css/lab.css) */
+    :root { --ink: var(--tx); --line: var(--ln); --acc: var(--ac); --accx: var(--acx); --hot: #ea580c }
+    :root[data-theme="dark"] { --hot: #fb923c }
+    @media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --hot: #fb923c } }
+    main { background: var(--bg) }
+    h2 { font-size: 13px; margin: 16px 0 8px; color: var(--mut); font-weight: 600 }
+    .chips { margin: 0 }
+    .chips button { padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 600 }
+    .chips button.on { background: var(--ac); color: var(--acx); border-color: var(--ac) }
+    .fx { font-size: 22px; font-weight: 700; padding: 10px 14px; border: 1px solid var(--ln); border-radius: 14px; background: var(--bg); margin-top: 12px }
+    .fx small { display: block; font-size: 12px; font-weight: 400; color: var(--mut) }
+    .sl { margin: 10px 0 0 }
+    .sl label { display: flex; justify-content: space-between; margin: 0 }
+    .sl b { color: var(--tx) }
+    .sl input { width: 100%; height: 28px; margin: 0 }
+    table { width: 100%; border-collapse: collapse; font-size: 14px }
+    td { padding: 5px 0; border-top: 1px solid var(--ln) }
+    td:last-child { text-align: right; font-weight: 700; color: var(--ac) }
+    .row { margin-top: 12px }
+    .tip { margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); font-size: 13px; color: var(--mut) }
+  </style>
+</head>
+
+<body>
+  <header class="lab-top">
+    <a class="logo" href="../index.html#/"><img src="../images/logo.svg" width="30" height="30" alt="">CHHOYED</a>
+    <span class="crumb"><a href="../labs.html">មន្ទីរពិសោធន៍ <span class="en">· Labs</span></a> › <b>Physics Lab</b></span>
+    <span class="sp"></span>
+    <button id="theme" class="tbtn" type="button" aria-label="Switch theme"></button>
+  </header>
+  <div class="app">
+<aside>
+<h1>មន្ទីរពិសោធន៍រូបវិទ្យា</h1>
+<p class="sub">Physics Lab · ជ្រើសពិសោធន៍ រួចអូសគ្រាប់រំកិលដើម្បីប្តូរតម្លៃ · pick an experiment, then drag the sliders</p>
+<div class="chips" id="grps"></div><div class="chips" id="tabs" style="margin-top:8px"></div>
+<div class="fx" id="fx"></div>
+<div id="sl"></div>
+<h2>លទ្ធផល · Results</h2>
+<table><tbody id="out"></tbody></table>
+<div class="row"><button class="btn pri" id="rs">ចាប់ផ្តើមឡើងវិញ · Restart</button><button class="btn" id="pz">ផ្អាក · Pause</button></div>
+<p class="tip" id="tip"></p>
+</aside>
+<main><canvas id="cv" role="img" aria-label="Physics simulation"></canvas></main>
+  </div>
+  <script src="../js/lab.js"></script>
+  <script>
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ln=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()},tx=(s,x,y,al='center')=>{g.textAlign=al;g.fillText(s,x,y)};
+const ar=(a,b,c,d)=>{ln(a,b,c,d);const q=Math.atan2(d-b,c-a);g.beginPath();g.moveTo(c,d);g.lineTo(c-9*Math.cos(q-.4),d-9*Math.sin(q-.4));g.lineTo(c-9*Math.cos(q+.4),d-9*Math.sin(q+.4));g.fill()};
+const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const at=(pts,s)=>{for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);if(s<=d){const f=s/d;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}s-=d}return pts[0]};
+const plen=pts=>pts.slice(1).reduce((a,p,i)=>a+Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),0);
+const box=(x,y,w,h,s)=>{g.fillStyle=css('--card');g.fillRect(x-w/2,y-h/2,w,h);g.strokeStyle=css('--ink');g.strokeRect(x-w/2,y-h/2,w,h);g.fillStyle=css('--ink');tx(s,x,y)};
+const S=[
+{id:'proj',grp:'M',km:'ចលនាគ្រាប់បាញ់',en:'Projectile',fx:'R = v² · sin 2θ / g',fn:'(ដីរាបស្មើ · flat ground)',
+ tip:'សាកល្បង: មុំ ៤៥° ឱ្យចម្ងាយឆ្ងាយបំផុតលើដីរាបស្មើ។ ប្តូរទំនាញទៅ ១.៦ (ព្រះច័ន្ទ)។ · Try it: 45° gives the longest range on flat ground. Set gravity to 1.6 for the Moon.',
+ par:[['v','ល្បឿនដំបូង · Speed (m/s)',1,50,1,20],['a','មុំ · Angle (°)',0,90,1,45],['h','កម្ពស់ដំបូង · Start height (m)',0,30,1,0],['g','ទំនាញ · Gravity (m/s²) · Moon 1.6 · Earth 9.8',1,25,.1,9.8]],
+ out(p){const r=Math.PI/180,vx=p.v*Math.cos(p.a*r),vy=p.v*Math.sin(p.a*r),t=(vy+Math.sqrt(vy*vy+2*p.g*p.h))/p.g;return{t,vx,vy,R:vx*t,M:p.h+vy*vy/(2*p.g)}},
+ res:o=>[['ពេលហោះ · Flight time',o.t.toFixed(2)+' s'],['ចម្ងាយ · Range',o.R.toFixed(1)+' m'],['កម្ពស់អតិបរមា · Max height',o.M.toFixed(1)+' m']],
+ draw(p,t){const o=this.out(p),sx=Math.min((W-90)/Math.max(o.R,1),(H-90)/Math.max(o.M,1)),x0=45,y0=H-45,pos=s=>[x0+o.vx*s*sx,y0-(p.h+o.vy*s-.5*p.g*s*s)*sx];
+  g.strokeStyle=css('--mut');ln(20,y0,W-20,y0);g.globalAlpha=.5;for(let i=0;i<=50;i++){const q=pos(o.t*i/50);dot(q[0],q[1],2,css('--mut'))}g.globalAlpha=1;
+  const q=pos(Math.min(t%(o.t+1.3),o.t));dot(q[0],q[1],9,css('--acc'));g.fillStyle=css('--mut');tx(o.R.toFixed(1)+' m',x0+o.R*sx,y0+18)}},
+{id:'pend',grp:'M',km:'ប៉ោល',en:'Pendulum',fx:'T = 2π √(L / g)',fn:'(មុំតូច · small angles)',
+ tip:'សាកល្បង: ប្តូរប្រវែង L ហើយមើលខួប T។ ម៉ាស់មិនបង្ហាញក្នុងរូបមន្តទេ! · Try it: change the length L and watch the period T. Mass is not in the formula!',
+ par:[['l','ប្រវែង · Length (m)',.2,3,.1,1],['a','មុំចាប់ផ្តើម · Start angle (°)',5,60,1,30],['g','ទំនាញ · Gravity (m/s²)',1,25,.1,9.8]],
+ out(p){const T=2*Math.PI*Math.sqrt(p.l/p.g);return{T,f:1/T,v:Math.sqrt(2*p.g*p.l*(1-Math.cos(p.a*Math.PI/180)))}},
+ res:o=>[['ខួប · Period T',o.T.toFixed(2)+' s'],['ប្រេកង់ · Frequency f',o.f.toFixed(2)+' Hz'],['ល្បឿនអតិបរមា · Max speed',o.v.toFixed(2)+' m/s']],
+ draw(p,t){const px=(H-130)/3.2,ox=W/2,oy=50,L=p.l*px,a=p.a*Math.PI/180*Math.cos(Math.sqrt(p.g/p.l)*t),bx=ox+L*Math.sin(a),by=oy+L*Math.cos(a);
+  g.strokeStyle=css('--mut');g.setLineDash([4,5]);ln(ox,oy,ox,oy+L);g.setLineDash([]);ln(ox-60,oy,ox+60,oy);g.strokeStyle=css('--ink');ln(ox,oy,bx,by);dot(bx,by,15,css('--acc'))}},
+{id:'force',grp:'M',km:'កម្លាំង F = ma',en:'Force & motion',fx:'a = (F − μmg) / m',fn:'(ច្បាប់ទី២នៃញូតុន · Newton\'s 2nd law)',
+ tip:'សាកល្បង: ប្លុកនឹងរំកិលតែពេល F ធំជាងកម្លាំងកកិត។ · Try it: the block moves only when F is bigger than friction. A heavier block speeds up more slowly.',
+ par:[['m','ម៉ាស់ · Mass (kg)',1,20,1,5],['F','កម្លាំង · Force F (N)',0,100,1,30],['u','មេគុណកកិត · Friction μ',0,.8,.05,.2]],
+ out(p){const fr=p.u*p.m*9.8,net=p.F-fr;return{fr,net,a:Math.max(net,0)/p.m}},
+ res:o=>[['កម្លាំងកកិត · Friction',o.fr.toFixed(1)+' N'],['កម្លាំងសុទ្ធ · Net force',Math.max(o.net,0).toFixed(1)+' N'],['ល្បឿនបង្កើន · Acceleration a',o.a.toFixed(2)+' m/s²']],
+ draw(p,t){const o=this.out(p),fy=H*.62,bw=36+p.m*3,bh=30+p.m*1.5,tr=W-120-bw,k=30;let x=0;
+  if(o.a>0){const tl=Math.sqrt(2*tr/k/o.a);x=Math.min(tr,.5*o.a*Math.min(t%(tl+1),tl)**2*k)}
+  g.strokeStyle=css('--mut');ln(20,fy,W-20,fy);const bx=40+x,by=fy-bh;g.fillStyle=css('--acc');g.fillRect(bx,by,bw,bh);
+  g.fillStyle=g.strokeStyle=css('--ink');g.lineWidth=3;if(p.F>0)ar(bx+bw,by+bh/2,bx+bw+8+p.F*1.1,by+bh/2);
+  g.fillStyle=g.strokeStyle=css('--hot');if(o.fr>0)ar(bx,fy-5,bx-8-o.fr*1.1,fy-5);g.lineWidth=2;
+  g.fillStyle=css('--ink');tx('F',bx+bw+14+p.F*1.1,by+bh/2-14);g.fillStyle=css('--hot');tx('f',bx-14-o.fr*1.1,fy-19);
+  if(o.a==0){g.fillStyle=css('--mut');tx('F ≤ f · ប្លុកមិនរំកិល · no motion',W/2,60)}}},
+{id:'circ',grp:'E',km:'សៀគ្វីអគ្គិសនី',en:'Electric circuit',fx:'V = I · R',fn:'P = V · I',
+ tip:'សាកល្បង: ប្តូរទៅប៉ារ៉ាឡែល (១) ហើយមើលភាពធន់សរុប៖ វាតូចជាងធន់នីមួយៗ។ · Try it: switch to parallel (1). The total resistance becomes smaller than either resistor.',
+ par:[['V',' វ៉ុល · Voltage V (V)',1,24,1,12],['r1','ធន់ទី១ · R₁ (Ω)',1,100,1,10],['r2','ធន់ទី២ · R₂ (Ω)',1,100,1,20],['pm','០ = ស៊េរី series · ១ = ប៉ារ៉ាឡែល parallel',0,1,1,0]],
+ out(p){const s=!p.pm,R=s?p.r1+p.r2:p.r1*p.r2/(p.r1+p.r2),i1=s?p.V/R:p.V/p.r1,i2=s?i1:p.V/p.r2;return{R,I:s?i1:i1+i2,i1,i2,v1:i1*p.r1,v2:i2*p.r2,P:p.V*(s?i1:i1+i2)}},
+ res:o=>[['ភាពធន់សរុប · Total R',o.R.toFixed(1)+' Ω'],['ចរន្តសរុប · Total current I',o.I.toFixed(2)+' A'],['វ៉ុល R₁ · R₂',o.v1.toFixed(1)+' · '+o.v2.toFixed(1)+' V'],['ថាមពល · Power P',o.P.toFixed(1)+' W']],
+ draw(p,t){const o=this.out(p),L=60,R=W-60,ty=H*.25,by=H*.75,my=(ty+by)/2,sp=(i)=>20+Math.min(i,10)*22;g.strokeStyle=css('--ink');g.lineWidth=2;
+  const loops=[];
+  if(!p.pm){loops.push([[[L,my],[L,ty],[R,ty],[R,by],[L,by],[L,my]],o.I]);ln(L,ty,R,ty);ln(R,ty,R,by);ln(R,by,L,by);ln(L,by,L,my+18);ln(L,my-18,L,ty)}
+  else{const x1=L+(R-L)*.4,x2=L+(R-L)*.75;ln(L,ty,x2,ty);ln(L,by,x2,by);ln(L,ty,L,my-18);ln(L,my+18,L,by);ln(x1,ty,x1,by);ln(x2,ty,x2,by);
+   loops.push([[[L,my],[L,ty],[x1,ty],[x1,by],[L,by],[L,my]],o.i1]);loops.push([[[L,my],[L,ty],[x2,ty],[x2,by],[L,by],[L,my]],o.i2])}
+  g.strokeStyle=css('--ink');ln(L-14,my-18,L+14,my-18);ln(L-7,my+18,L+7,my+18);g.fillStyle=css('--ink');tx('+  '+p.V+' V',L+34,my,'left');
+  loops.forEach(([pts,I])=>{const len=plen(pts),n=Math.max(6,Math.round(len/40));for(let k=0;k<n;k++){const q=at(pts,(t*sp(I)+k*len/n)%len);dot(q[0],q[1],4,css('--hot'))}});
+  if(!p.pm){box(L+(R-L)*.3,ty,64,28,p.r1+' Ω');box(L+(R-L)*.7,ty,64,28,p.r2+' Ω')}
+  else{const x1=L+(R-L)*.4,x2=L+(R-L)*.75;box(x1,my,60,28,p.r1+' Ω');box(x2,my,60,28,p.r2+' Ω')}}},
+{id:'wave',grp:'W',km:'រលក',en:'Waves',fx:'v = f · λ',fn:'T = 1 / f',
+ tip:'សាកល្បង: ចំណុចក្រហមឡើងចុះ ខណៈរលកធ្វើដំណើរទៅមុខ។ ប្តូរ f ឬ λ ហើយមើលល្បឿន v។ · Try it: the red dot only moves up and down while the wave travels forward. Change f or λ and watch v.',
+ par:[['A','ទំហំ · Amplitude (cm)',1,10,1,5],['f','ប្រេកង់ · Frequency f (Hz)',.5,5,.1,1],['w','ប្រវែងរលក · Wavelength λ (m)',1,10,.5,4]],
+ out:p=>({v:p.f*p.w,T:1/p.f}),
+ res:o=>[['ល្បឿនរលក · Wave speed v',o.v.toFixed(2)+' m/s'],['ខួប · Period T',o.T.toFixed(2)+' s']],
+ draw(p,t){const span=12,k=(W-60)/span,y0=H/2,am=p.A*H*.03,Y=x=>y0-am*Math.sin(2*Math.PI*(x/p.w-p.f*t));
+  g.strokeStyle=css('--line');ln(30,y0,W-30,y0);g.strokeStyle=css('--acc');g.lineWidth=3;g.beginPath();for(let i=0;i<=200;i++){const x=span*i/200;i?g.lineTo(30+x*k,Y(x)):g.moveTo(30+x*k,Y(x))}g.stroke();g.lineWidth=2;
+  let xp=p.w*(p.f*t+.25);xp=xp-Math.floor((xp-.2)/p.w)*p.w;if(xp+p.w<span){g.strokeStyle=g.fillStyle=css('--ink');const yy=y0-am-22;ar(30+xp*k,yy,30+(xp+p.w)*k,yy);ar(30+(xp+p.w)*k,yy,30+xp*k,yy);tx('λ',30+(xp+p.w/2)*k,yy-12)}
+  dot(30+6*k,Y(6),8,css('--hot'))}},
+{id:'lever',grp:'T',km:'ដងថ្លឹង',en:'Lever',fx:'F × d₂ = W × d₁',fn:'(ច្បាប់ដងថ្លឹង · law of the lever)',
+ tip:'សាកល្បង: ធ្វើឱ្យដងតុល្យ ដោយប្តូរកម្លាំង ឬចម្ងាយ។ ចម្ងាយ d₂ វែង ត្រូវការកម្លាំងតិច។ · Try it: balance the beam. A longer effort distance d₂ needs less force.',
+ par:[['W','ទម្ងន់ · Load (N)',10,200,5,100],['d1','ចម្ងាយទម្ងន់ · Load distance d₁ (m)',.5,3,.1,1],['F','កម្លាំងរុញ · Effort F (N)',5,200,5,50],['d2','ចម្ងាយកម្លាំង · Effort distance d₂ (m)',.5,4,.1,2]],
+ out(p){const tl=p.W*p.d1,te=p.F*p.d2;return{tl,te,net:te-tl,need:tl/p.d2,ma:p.d2/p.d1}},
+ res:o=>[['កម្លាំងត្រូវការ · Effort needed',o.need.toFixed(1)+' N'],['អត្រាមេកានិក · Mechanical advantage',o.ma.toFixed(2)],['សភាព · State',Math.abs(o.net)<.5?'តុល្យ · Balanced':o.net>0?'លើកទម្ងន់ · Lifts the load':'ទម្ងន់ឈ្នះ · Load wins']],
+ draw(p,t){const o=this.out(p),pm=(W-120)/(p.d1+p.d2),fx=60+p.d1*pm,fy=H*.62,a=Math.max(-.3,Math.min(.3,o.net/(o.tl+o.te+1)*.9)),c=Math.cos(a),s=Math.sin(a),A=[fx-p.d1*pm*c,fy-p.d1*pm*s],B=[fx+p.d2*pm*c,fy+p.d2*pm*s];
+  g.strokeStyle=css('--ink');g.lineWidth=8;ln(A[0],A[1],B[0],B[1]);g.lineWidth=2;g.fillStyle=css('--mut');g.beginPath();g.moveTo(fx,fy+4);g.lineTo(fx-26,fy+60);g.lineTo(fx+26,fy+60);g.fill();
+  const bs=24+p.W/8;g.fillStyle=css('--acc');g.fillRect(A[0]-bs/2,A[1]-bs-4,bs,bs);g.fillStyle=css('--ink');tx(p.W+' N',A[0],A[1]-bs-18);
+  g.fillStyle=g.strokeStyle=css('--hot');const al=20+p.F*.4;g.lineWidth=3;ar(B[0],B[1]-al-6,B[0],B[1]-6);g.lineWidth=2;tx(p.F+' N',B[0],B[1]-al-18)}},
+{id:'pulley',grp:'T',km:'រ៉ក',en:'Pulley',fx:'F = W / n',fn:'(n = ចំនួនខ្សែទ្រ · supporting ropes)',
+ tip:'សាកល្បង: ខ្សែទ្រកាន់តែច្រើន កម្លាំងទាញកាន់តែតិច តែត្រូវទាញខ្សែឱ្យវែងជាង។ · Try it: more supporting ropes means less force, but you pull more rope.',
+ par:[['W','ទម្ងន់ · Load (N)',20,300,10,120],['n','ចំនួនខ្សែទ្រ · Supporting ropes n',1,6,1,2]],
+ out:p=>({F:p.W/p.n}),
+ res:(o,p)=>[['កម្លាំងទាញ · Effort force',o.F.toFixed(1)+' N'],['ខ្សែត្រូវទាញ · Rope pulled per 1 m lift',P.n+' m'],['អត្រាមេកានិក · Mechanical advantage',String(P.n)]],
+ draw(p,t){const pm=H*.12,lift=.5*((t%4)/4),cx=W*.38,ty=50,n=p.n,by=H*.8-lift*pm,bw=70;
+  g.strokeStyle=css('--mut');g.lineWidth=6;ln(cx-80,ty,W*.75,ty);g.lineWidth=2;g.strokeStyle=css('--ink');
+  for(let i=0;i<n;i++){const x=cx-bw/2+bw*(n==1?.5:i/(n-1));ln(x,ty,x,by);dot(x,ty+8,6,css('--mut'))}
+  g.fillStyle=css('--acc');g.fillRect(cx-bw/2-8,by,bw+16,30);g.fillStyle=css('--card');tx(p.W+' N',cx,by+15);
+  const hx=W*.72,hy=H*.3+n*lift*pm;g.strokeStyle=css('--ink');ln(hx,ty,hx,hy);g.fillStyle=g.strokeStyle=css('--hot');g.lineWidth=3;ar(hx,hy,hx,hy+40);g.lineWidth=2;tx((p.W/n).toFixed(1)+' N',hx+34,hy+20,'left')}},
+{id:'winch',grp:'T',km:'ត្រឺយ',en:'Winch (wheel & axle)',fx:'F = W × r / R',fn:'(R = កាំដងវិល · crank, r = កាំអ័ក្ស · axle)',
+ tip:'សាកល្បង: ដងវិល R វែងជាងអ័ក្ស r ច្រើន ទើបលើកទម្ងន់ធ្ងន់បានដោយកម្លាំងតិច។ · Try it: the longer the crank R compared with the axle r, the easier the lift.',
+ par:[['W','ទម្ងន់ · Load (N)',20,300,10,100],['R','កាំដងវិល · Crank radius R (cm)',10,60,1,40],['r','កាំអ័ក្ស · Axle radius r (cm)',2,20,1,10]],
+ out:p=>({F:p.W*p.r/p.R,ma:p.R/p.r,rope:2*Math.PI*p.r}),
+ res:o=>[['កម្លាំងវិល · Effort force',o.F.toFixed(1)+' N'],['អត្រាមេកានិក · Mechanical advantage',o.ma.toFixed(1)],['ខ្សែរុំក្នុងមួយជុំ · Rope per turn',o.rope.toFixed(0)+' cm']],
+ draw(p,t){const u=Math.min(W,H)*.2/60,cx=W*.42,cy=H*.3,Rr=p.R*u,ra=p.r*u,th=t*2,hx=cx+Rr*Math.cos(th),hy=cy+Rr*Math.sin(th),y0=H*.88,span=y0-cy-30,by=y0-((ra*th)%span);
+  g.strokeStyle=css('--mut');g.beginPath();g.arc(cx,cy,Rr,0,7);g.stroke();ln(cx,cy,hx,hy);ln(cx,cy,2*cx-hx,2*cy-hy);dot(cx,cy,ra,css('--acc'));dot(hx,hy,7,css('--hot'));
+  g.strokeStyle=css('--ink');ln(cx+ra,cy,cx+ra,by);g.fillStyle=css('--acc');g.fillRect(cx+ra-26,by,52,26);g.fillStyle=css('--card');tx(p.W+' N',cx+ra,by+13);g.fillStyle=css('--hot');tx('R = '+p.R+' cm',cx,cy-Rr-14)}},
+{id:'wedge',grp:'T',km:'ឃ្នាស់',en:'Wedge',fx:'MA = L / w',fn:'(កម្លាំងបំបែក = F × MA · splitting force)',
+ tip:'សាកល្បង: ឃ្នាស់វែង និងស្តើង បំបែកឈើបានខ្លាំងជាង។ · Try it: a long, thin wedge multiplies your force the most.',
+ par:[['F','កម្លាំងវាយ · Force on wedge (N)',10,200,5,60],['L','ប្រវែងឃ្នាស់ · Wedge length L (cm)',2,20,.5,10],['w','កម្រាស់ឃ្នាស់ · Wedge thickness w (cm)',1,10,.5,3]],
+ out:p=>({ma:p.L/p.w,sp:p.F*p.L/p.w}),
+ res:o=>[['អត្រាមេកានិក · Mechanical advantage',o.ma.toFixed(1)],['កម្លាំងបំបែក · Splitting force',o.sp.toFixed(0)+' N']],
+ draw(p,t){const s=H*.016,Lp=p.L*s,wp=p.w*s,cx=W/2,ty=H*.45,ins=Lp*Math.min(1,(t%3.5)/2.5),hw=wp/2*ins/Lp,lh=Lp+40,lw=130;
+  const half=d=>{g.beginPath();g.moveTo(cx+d*(hw+lw),ty);g.lineTo(cx+d*hw,ty);g.lineTo(cx,ty+ins);g.lineTo(cx,ty+lh);g.lineTo(cx+d*(hw+lw),ty+lh);g.closePath();g.fillStyle=css('--line');g.fill();g.strokeStyle=css('--mut');g.stroke()};
+  half(-1);half(1);g.fillStyle=css('--acc');g.beginPath();g.moveTo(cx-wp/2,ty+ins-Lp);g.lineTo(cx+wp/2,ty+ins-Lp);g.lineTo(cx,ty+ins);g.fill();
+  g.fillStyle=g.strokeStyle=css('--hot');g.lineWidth=3;ar(cx,ty+ins-Lp-50,cx,ty+ins-Lp-6);g.lineWidth=2;tx(p.F+' N',cx+20,ty+ins-Lp-36,'left')}},
+{id:'ramp',grp:'T',km:'ផ្ទាំងទំនោរ',en:'Inclined plane',fx:'F = W × h / L',fn:'(ការងារ · work = W × h)',
+ tip:'សាកល្បង: ផ្ទាំងវែងជាង កម្លាំងរុញតិចជាង តែការងារស្មើគ្នា។ · Try it: a longer ramp needs less force, but the work stays the same.',
+ par:[['W','ទម្ងន់ · Load (N)',20,300,10,100],['h','កម្ពស់ · Height h (m)',.5,3,.1,1],['L','ប្រវែងផ្ទាំង · Ramp length L (m)',1,8,.1,4]],
+ out(p){const L=Math.max(p.L,p.h+.01);return{L,F:p.W*p.h/L,ma:L/p.h,ang:Math.asin(p.h/L)*180/Math.PI}},
+ res:(o,p)=>[['កម្លាំងរុញ · Effort force',o.F.toFixed(1)+' N'],['អត្រាមេកានិក · Mechanical advantage',o.ma.toFixed(2)],['មុំ · Angle',o.ang.toFixed(1)+'°'],['ការងារ · Work',(P.W*P.h).toFixed(0)+' J']],
+ draw(p,t){const o=this.out(p),run=Math.sqrt(o.L*o.L-p.h*p.h),pm=Math.min((W-110)/Math.max(run,.1),(H-130)/p.h),x0=50,y0=H-50,B=[x0+run*pm,y0],C=[x0+run*pm,y0-p.h*pm];
+  g.fillStyle=css('--line');g.beginPath();g.moveTo(x0,y0);g.lineTo(B[0],B[1]);g.lineTo(C[0],C[1]);g.closePath();g.fill();g.strokeStyle=css('--ink');g.stroke();
+  const f=(t%4)/4,an=Math.atan2(C[1]-y0,C[0]-x0),bs=26+p.W/12;g.save();g.translate(x0+(C[0]-x0)*f,y0+(C[1]-y0)*f);g.rotate(an);g.fillStyle=css('--acc');g.fillRect(-bs/2,-bs,bs,bs);
+  g.fillStyle=g.strokeStyle=css('--hot');g.lineWidth=3;ar(bs/2+4,-bs/2,bs/2+24+o.F*.4,-bs/2);g.restore();g.lineWidth=2;g.fillStyle=css('--ink');tx('h = '+p.h+' m',B[0]-8,y0-p.h*pm/2,'right');tx('L = '+o.L.toFixed(1)+' m',x0+(B[0]-x0)/2,y0+20)}},
+{id:'gear',grp:'T',km:'ឧបករណ៍ធ្មេញ',en:'Gears',fx:'rpm₂ = rpm₁ × N₁ / N₂',fn:'(N = ចំនួនធ្មេញ · teeth)',
+ tip:'សាកល្បង: ដុំធ្មេញធំវិលយឺត តែមានកម្លាំងបង្វិលខ្លាំង។ · Try it: a bigger gear turns slower but with more torque.',
+ par:[['n1','ធ្មេញទី១ · Teeth, gear 1 (driver)',8,40,1,12],['n2','ធ្មេញទី២ · Teeth, gear 2',8,40,1,24],['rpm','ល្បឿនវិលទី១ · Speed of gear 1 (rpm)',10,120,5,60]],
+ out:p=>({r2:p.rpm*p.n1/p.n2,ra:p.n2/p.n1}),
+ res:o=>[['ល្បឿនវិលទី២ · Speed of gear 2',o.r2.toFixed(1)+' rpm'],['សមាមាត្រ · Gear ratio',o.ra.toFixed(2)+' : 1'],['កម្លាំងបង្វិល · Torque gain','× '+o.ra.toFixed(2)]],
+ draw(p,t){const m=Math.min((W-80)/(p.n1+p.n2),(H-80)/(2*Math.max(p.n1,p.n2)),12),r1=p.n1*m/2,r2=p.n2*m/2,c1=(W-2*(r1+r2))/2+r1,c2=c1+r1+r2,cy=H/2,th=t*p.rpm/60*6.2832*.25;
+  const gear=(cx,r,n,a,col)=>{const pt=6.2832/n;g.beginPath();for(let i=0;i<n;i++){const a0=a+i*pt;[[.86,0],[.86,.2],[1.1,.3],[1.1,.55],[.86,.65]].forEach(([k,q],j)=>{const an=a0+q*pt,x=cx+r*k*Math.cos(an),y=cy+r*k*Math.sin(an);i+j?g.lineTo(x,y):g.moveTo(x,y)})}g.closePath();g.fillStyle=col;g.fill();g.strokeStyle=css('--ink');g.stroke();dot(cx,cy,r*.15,css('--card'));dot(cx+r*.55*Math.cos(a),cy+r*.55*Math.sin(a),Math.max(3,r*.07),css('--hot'))};
+  gear(c1,r1,p.n1,th,css('--acc'));gear(c2,r2,p.n2,-th*p.n1/p.n2+Math.PI/p.n2,css('--mut'));
+  g.fillStyle=css('--ink');tx('១: '+p.n1+' ធ្មេញ · teeth',14,H-14,'left');tx('២: '+p.n2+' ធ្មេញ · teeth',W-14,H-14,'right');tx('បង្ហាញយឺតជាង ៤ដង · shown 4× slower',W/2,20)}},
+{id:'refr',grp:'W',km:'ចំណាំងពន្លឺ',en:'Refraction',fx:'n₁ sin θ₁ = n₂ sin θ₂',fn:'(ច្បាប់ស្នែល · Snell law)',
+ tip:'សាកល្បង: ពន្លឺចូលពីទឹក (1.33) ទៅអាកាស (1) ហើយបង្កើនមុំ ដើម្បីឃើញការឆ្លុះបញ្ចាំងសរុប។ · Try it: go from water (1.33) to air (1.0) and raise the angle to see total internal reflection.',
+ par:[['n1','សន្ទស្សន៍ទី១ · Index n₁ (air 1.0)',1,2.5,.05,1],['n2','សន្ទស្សន៍ទី២ · Index n₂ (water 1.33 · glass 1.5)',1,2.5,.05,1.5],['a','មុំធ្លាក់ · Incident angle θ₁ (°)',0,89,1,40]],
+ out(p){const s=p.n1*Math.sin(p.a*Math.PI/180)/p.n2;return{tir:s>1,b:s>1?0:Math.asin(s),c:p.n1>p.n2?Math.asin(p.n2/p.n1)*180/Math.PI:0}},
+ res:o=>[['មុំចំណាំង · Refracted angle θ₂',o.tir?'—':(o.b*180/Math.PI).toFixed(1)+'°'],['សភាព · State',o.tir?'ឆ្លុះសរុប · Total reflection':'ចំណាំង · Refraction'],['មុំរឹតត្បិត · Critical angle',o.c?o.c.toFixed(1)+'°':'—']],
+ draw(p,t){const o=this.out(p),cx=W/2,cy=H/2,L=Math.min(W,H)*.4,r=p.a*Math.PI/180;
+  g.fillStyle=css('--acc');g.globalAlpha=.06*p.n1;g.fillRect(0,0,W,cy);g.globalAlpha=.06*p.n2;g.fillRect(0,cy,W,H-cy);g.globalAlpha=1;
+  g.strokeStyle=css('--mut');ln(0,cy,W,cy);g.setLineDash([5,5]);ln(cx,cy-L,cx,cy+L);g.setLineDash([]);g.fillStyle=css('--mut');tx('n₁ = '+p.n1,60,cy-16);tx('n₂ = '+p.n2,60,cy+16);
+  g.strokeStyle=css('--hot');g.lineWidth=3;const ray=(x1,y1,x2,y2,al)=>{g.globalAlpha=al;ln(x1,y1,x2,y2);g.globalAlpha=1;const f=(t*.6)%1;dot(x1+(x2-x1)*f,y1+(y2-y1)*f,5,css('--hot'))};
+  ray(cx-L*Math.sin(r),cy-L*Math.cos(r),cx,cy,1);
+  if(o.tir)ray(cx,cy,cx+L*Math.sin(r),cy-L*Math.cos(r),1);else{ray(cx,cy,cx+L*Math.sin(o.b),cy+L*Math.cos(o.b),1);ray(cx,cy,cx+L*Math.sin(r),cy-L*Math.cos(r),.25)}
+  g.lineWidth=2;g.fillStyle=css('--ink');tx('θ₁ = '+p.a+'°',cx-60,cy-40);if(!o.tir)tx('θ₂ = '+(o.b*180/Math.PI).toFixed(1)+'°',cx+70,cy+40)}},
+{id:'buoy',grp:'F',km:'កម្លាំងរុញឡើង',en:'Buoyancy',fx:'Fb = ρ × V × g',fn:'(អាគីមីដ · Archimedes: អណ្តែតបើ ρ វត្ថុ ≤ ρ រាវ · floats if object ρ ≤ liquid ρ)',
+ tip:'សាកល្បង: ដាក់ដង់ស៊ីតេវត្ថុ ៦០០ ក្នុងទឹក (១០០០) វាអណ្តែត ៦០%។ ដង់ស៊ីតេលើស ១០០០ វាលិច។ · Try it: density 600 in water (1000) floats 60% under. Above 1000 it sinks.',
+ par:[['ro','ដង់ស៊ីតេវត្ថុ · Object density (kg/m³)',100,3000,50,600],['rl','ដង់ស៊ីតេរាវ · Liquid density (kg/m³) · water 1000',700,1500,50,1000],['vol','មាឌ · Volume (L)',1,20,1,5]],
+ out(p){const Wt=p.ro*p.vol/1000*9.8,fl=p.ro<=p.rl;return{Wt,fl,f:fl?p.ro/p.rl:1,Fb:fl?Wt:p.rl*p.vol/1000*9.8}},
+ res:(o,p)=>[['ទម្ងន់ · Weight',o.Wt.toFixed(1)+' N'],['កម្លាំងរុញឡើង · Buoyant force',o.Fb.toFixed(1)+' N'],['លទ្ធផល · Result',o.fl?'អណ្តែត · Floats, '+(o.f*100).toFixed(0)+'% under':'លិច · Sinks']],
+ draw(p,t){const o=this.out(p),tl=W*.2,tr=W*.8,tt=H*.15,tb=H*.88,wy=H*.35,sz=Math.min(70+p.vol*3,(tr-tl)*.4),cx=W/2;
+  g.fillStyle=css('--acc');g.globalAlpha=.18;g.fillRect(tl,wy,tr-tl,tb-wy);g.globalAlpha=1;g.strokeStyle=css('--ink');g.lineWidth=3;g.beginPath();g.moveTo(tl,tt);g.lineTo(tl,tb);g.lineTo(tr,tb);g.lineTo(tr,tt);g.stroke();g.lineWidth=2;
+  const tm=t%10;let bot;if(o.fl)bot=wy+sz*o.f+Math.sin(tm*3)*8*Math.exp(-tm*.9);else{const e=Math.min(1,tm/1.8);bot=wy+(tb-wy)*e*e}
+  g.fillStyle=css('--hot');g.fillRect(cx-sz/2,bot-sz,sz,sz);const my=bot-sz/2,mx=Math.max(o.Wt,o.Fb,1),lw=70*o.Wt/mx,lb=70*o.Fb/mx;g.lineWidth=3;
+  g.fillStyle=g.strokeStyle=css('--ink');ar(cx+sz/2+26,my,cx+sz/2+26,my+lw);tx('W',cx+sz/2+40,my+lw/2,'left');g.fillStyle=g.strokeStyle=css('--acc');ar(cx-sz/2-26,my,cx-sz/2-26,my-lb);tx('Fb',cx-sz/2-40,my-lb/2,'right');g.lineWidth=2}},{id:'ice',grp:'G',km:'ម៉ាស៊ីនចំហេះក្នុង',en:'Internal combustion engine',fx:'η = 1 − 1 / r^0.4',fn:'(វដ្តអូតូ · Otto cycle, 4 strokes)',
+ tip:'សាកល្បង: ពិស្តុងដើរ ៤ដង ទើបបានមួយវដ្ត៖ ស្រូប បង្ហាប់ ឆេះ បញ្ចេញ។ សមាមាត្របង្ហាប់ខ្ពស់ ឱ្យប្រសិទ្ធភាពខ្ពស់ជាង។ · Try it: four strokes make one cycle. A higher compression ratio gives a higher efficiency.',
+ par:[['rpm','ល្បឿនម៉ាស៊ីន · Engine speed (rpm, shown slowed)',10,120,5,40],['cr','សមាមាត្របង្ហាប់ · Compression ratio r',4,14,1,9]],
+ out:p=>({eta:1-1/Math.pow(p.cr,.4)}),
+ res:o=>[['ប្រសិទ្ធភាពឧត្តមគតិ · Ideal efficiency',(o.eta*100).toFixed(0)+' %'],['ចង្វាក់ក្នុងមួយវដ្ត · Strokes per cycle','4'],['វិលក្នុងមួយវដ្ត · Crank turns per cycle','2']],
+ draw(p,t){const ph=t*p.rpm/60*6.2832*.4,c=ph%12.566,st=Math.floor(c/Math.PI),cx=W/2,cy=H*.8,rc=H*.07,rl=H*.2,ty=Math.max(H*.15,78),cw=50,PI=Math.PI;
+  const px=cx+rc*Math.sin(ph),py=cy-rc*Math.cos(ph),pst=py-Math.sqrt(rl*rl-(rc*Math.sin(ph))**2);
+  g.globalAlpha=[.3,.25+.5*(c-PI)/PI,.85-.55*(c-2*PI)/PI,.3][st];g.fillStyle=['#38bdf8','#38bdf8','#f97316','#94a3b8'][st];g.fillRect(cx-cw,ty,2*cw,pst-18-ty);g.globalAlpha=1;
+  g.strokeStyle=css('--ink');g.lineWidth=3;ln(cx-cw,ty,cx-cw,cy-rl+rc+40);ln(cx+cw,ty,cx+cw,cy-rl+rc+40);ln(cx-cw,ty,cx+cw,ty);g.lineWidth=2;
+  [[-24,st==0],[24,st==3]].forEach(([dx,open])=>{const y=ty+(open?16:2);ln(cx+dx,ty-26,cx+dx,y);ln(cx+dx-10,y,cx+dx+10,y)});
+  g.fillStyle=css('--mut');tx('ស្រូប · in',cx-cw-8,ty-10,'right');tx('បញ្ចេញ · out',cx+cw+8,ty-10,'left');
+  g.fillStyle=css('--ink');g.fillRect(cx-cw+3,pst-18,2*cw-6,18);g.lineWidth=4;ln(cx,pst,px,py);ln(cx,cy,px,py);g.lineWidth=2;
+  g.strokeStyle=css('--mut');g.beginPath();g.arc(cx,cy,rc*1.7,0,7);g.stroke();dot(cx,cy,7,css('--ink'));dot(px,py,6,css('--hot'));
+  if(st==2&&c-2*PI<.6)dot(cx,ty+8,12-(c-2*PI)*14,'#facc15');
+  g.fillStyle=css('--acc');g.font='700 16px "Bricolage Grotesque","Noto Sans Khmer",sans-serif';tx(['១ ស្រូប · Intake','២ បង្ហាប់ · Compression','៣ ឆេះ · Power','៤ បញ្ចេញ · Exhaust'][st],W/2,22)}},
+{id:'steam',grp:'G',km:'ម៉ាស៊ីនចំហេះក្រៅ (ចំហាយ)',en:'External combustion (steam)',fx:'F = P × A',fn:'(ការងារក្នុងមួយដង · work per stroke = F × ចម្ងាយ stroke)',
+ tip:'សាកល្បង: ភ្លើងនៅក្រៅស៊ីឡាំង ដុតទឹកក្នុងឡ ទៅជាចំហាយ ហើយចំហាយរុញពិស្តុង។ · Try it: the fire is outside the cylinder. It boils water, and the steam pushes the piston. More pressure or a bigger piston gives more force.',
+ par:[['P','សម្ពាធចំហាយ · Steam pressure (bar)',1,10,.5,4],['A','ក្រឡាផ្ទៃពិស្តុង · Piston area (cm²)',10,100,5,40],['Ls','ចម្ងាយពិស្តុងដើរ · Stroke length (cm)',5,30,1,15]],
+ out:p=>{const F=p.P*10*p.A;return{F,Wk:F*p.Ls/100}},
+ res:o=>[['កម្លាំងរុញ · Force on piston',o.F.toFixed(0)+' N'],['ការងារក្នុងមួយដង · Work per stroke',o.Wk.toFixed(0)+' J']],
+ draw(p,t){const ph=t*(1+p.P*.35),fwx=W*.82,fwy=H*.5,rc=Math.min(W,H)*.09,rl=rc*3.2,pin=[fwx+rc*Math.cos(ph),fwy+rc*Math.sin(ph)],pxp=pin[0]-Math.sqrt(rl*rl-(rc*Math.sin(ph))**2),hx=fwx-rc-rl-34;
+  g.strokeStyle=css('--ink');g.fillStyle=css('--mut');g.globalAlpha=.25;g.fillRect(hx,fwy-30,pxp-hx-8,60);g.globalAlpha=1;
+  ln(hx,fwy-30,hx+2*rc+90,fwy-30);ln(hx,fwy+30,hx+2*rc+90,fwy+30);ln(hx,fwy-30,hx,fwy+30);
+  g.fillStyle=css('--ink');g.fillRect(pxp-8,fwy-28,14,56);ln(pxp,fwy,pin[0],pin[1]);ln(fwx,fwy,pin[0],pin[1]);
+  g.strokeStyle=css('--mut');g.beginPath();g.arc(fwx,fwy,rc*1.5,0,7);g.stroke();dot(fwx,fwy,6,css('--ink'));dot(pin[0],pin[1],6,css('--hot'));
+  const bx=W*.04,bw=Math.max(70,hx-90-bx),by=fwy-20;g.fillStyle=css('--acc');g.globalAlpha=.3;g.fillRect(bx,by,bw,100);g.globalAlpha=1;g.strokeStyle=css('--ink');g.strokeRect(bx,by-40,bw,140);
+  for(let i=0;i<5;i++){const x=bx+bw*(i+.5)/5,fh=18+10*Math.sin(t*9+i*2);g.fillStyle=css('--hot');g.beginPath();g.moveTo(x-9,by+130);g.lineTo(x,by+130-fh);g.lineTo(x+9,by+130);g.fill()}
+  const pts=[[bx+bw,by-20],[hx+16,by-20],[hx+16,fwy-30]],len=plen(pts),n=Math.round(4+p.P*2);g.strokeStyle=css('--mut');ln(pts[0][0],pts[0][1],pts[1][0],pts[1][1]);ln(pts[1][0],pts[1][1],pts[2][0],pts[2][1]);
+  for(let k=0;k<n;k++){const q=at(pts,(t*(30+p.P*12)+k*len/n)%len);dot(q[0],q[1],3.5,css('--ink'))}
+  g.fillStyle=css('--mut');tx('ឡទឹក · boiler',bx+bw/2,by-52);tx('ភ្លើង · fire',bx+bw/2,by+148)}},
+{id:'magnet',grp:'H',km:'មេដែក',en:'Bar magnet',fx:'N → S',fn:'(ខ្សែដែនម៉ាញេទិច · field lines)',
+ tip:'សាកល្បង: អូសត្រីវិស័យជុំវិញមេដែក ហើយមើលម្ជុលតាមខ្សែដែន។ ប្តូរបូលមេដែក ម្ជុលក៏ត្រឡប់។ · Try it: move the compass around the magnet. The needle follows the field lines. Flip the magnet and it reverses.',
+ par:[['x','ទីតាំងត្រីវិស័យ X · Compass x',-1.5,1.5,.05,.7],['y','ទីតាំងត្រីវិស័យ Y · Compass y',-1.2,1.2,.05,.5],['fl','ប្តូរបូល · Flip magnet (0 / 1)',0,1,1,0]],
+ field(p,x,y){const s=p.fl?-1:1,a=px=>{const dx=x-px,dy=y,d=Math.hypot(dx,dy)+1e-3;return[dx/d**3,dy/d**3]},n=a(.4),m=a(-.4);return[s*(n[0]-m[0]),s*(n[1]-m[1])]},
+ out(p){const b=this.field(p,p.x,p.y);return{ang:Math.atan2(b[1],b[0]),b:Math.hypot(b[0],b[1])}},
+ res:o=>[['ទិសត្រីវិស័យ · Compass direction',(o.ang*180/Math.PI).toFixed(0)+'°'],['កម្លាំងដែន (ទាក់ទង) · Relative strength',(o.b*10).toFixed(1)]],
+ draw(p,t){const o=this.out(p),k=Math.min(W,H)*.32,cx=W/2,cy=H/2,X=x=>cx+x*k,Y=y=>cy-y*k,sg=p.fl?-1:1;
+  g.lineWidth=1.5;g.strokeStyle=css('--mut');g.globalAlpha=.8;
+  for(let i=0;i<12;i++){const a=i/12*6.2832;if(Math.cos(a)*sg<-.3)continue;let x=.4*sg+.12*Math.cos(a),y=.12*Math.sin(a);g.beginPath();g.moveTo(X(x),Y(y));
+   for(let j=0;j<500;j++){const b=this.field(p,x,y),m=Math.hypot(b[0],b[1])+1e-9;x+=.03*b[0]/m;y+=.03*b[1]/m;g.lineTo(X(x),Y(y));if(Math.hypot(x+.4*sg,y)<.1||Math.abs(x)>3||Math.abs(y)>3)break}g.stroke()}
+  g.globalAlpha=1;g.fillStyle=sg>0?'#3b82f6':'#ef4444';g.fillRect(X(-.5),Y(.11),.5*k,.22*k);g.fillStyle=sg>0?'#ef4444':'#3b82f6';g.fillRect(X(0),Y(.11),.5*k,.22*k);
+  g.fillStyle='#fff';tx(sg>0?'S':'N',X(-.25),cy);tx(sg>0?'N':'S',X(.25),cy);
+  const qx=X(p.x),qy=Y(p.y),ca=Math.cos(o.ang),sa=-Math.sin(o.ang);dot(qx,qy,22,css('--card'));g.strokeStyle=css('--ink');g.beginPath();g.arc(qx,qy,22,0,7);g.stroke();
+  g.lineWidth=4;g.strokeStyle='#ef4444';ln(qx,qy,qx+18*ca,qy+18*sa);g.strokeStyle=css('--mut');ln(qx,qy,qx-18*ca,qy-18*sa);g.lineWidth=2}},
+{id:'emag',grp:'H',km:'មេដែកអគ្គិសនី',en:'Electromagnet',fx:'B = μ₀ μᵣ N I / L',fn:'(L = 10 cm · ស្នូលដែក μᵣ ≈ 200 · iron core)',
+ tip:'សាកល្បង: ដាក់ស្នូលដែក ហើយបង្កើនចរន្ត ឬចំនួនរង្វិល ដើម្បីទាញក្រចកបានច្រើន។ · Try it: add the iron core, then raise the current or the turns to lift more paper clips.',
+ par:[['N','ចំនួនរង្វិល · Turns N',10,500,10,100],['I','ចរន្ត · Current I (A)',0,5,.1,1],['c','ស្នូលដែក · Iron core (0 = no, 1 = yes)',0,1,1,1]],
+ out:p=>{const B=4e-7*Math.PI*(p.c?200:1)*p.N*p.I/.1*1000;return{B,n:Math.min(10,Math.floor(B/20))}},
+ res:o=>[['ដែនម៉ាញេទិច · Field B',o.B.toFixed(1)+' mT'],['ក្រចកដែកទាញបាន · Paper clips lifted',o.n+' / 10']],
+ draw(p,t){const o=this.out(p),cy=H*.32,x0=W*.28,x1=W*.72,loops=Math.min(20,Math.round(p.N/25)+2),fy=H*.88;
+  if(p.c){g.fillStyle=css('--mut');g.fillRect(x0-14,cy-14,x1-x0+28,28)}
+  g.strokeStyle=css('--hot');g.lineWidth=3;for(let i=0;i<loops;i++){g.beginPath();g.ellipse(x0+(x1-x0)*(i+.5)/loops,cy,6,22,0,0,7);g.stroke()}g.lineWidth=2;
+  g.strokeStyle=css('--acc');g.globalAlpha=Math.min(.8,o.B/150);for(let k=1;k<=3;k++){g.beginPath();g.ellipse((x0+x1)/2,cy,(x1-x0)/2+k*34,k*38,0,0,7);g.stroke()}g.globalAlpha=1;
+  const pts=[[x1-10,cy+22],[x1-10,cy+110],[x0+10,cy+110],[x0+10,cy+22]];g.strokeStyle=css('--ink');for(let i=0;i<3;i++)ln(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]);
+  g.fillStyle=css('--ink');tx('+ −',W/2,cy+126);if(p.I>0){const len=plen(pts);for(let k=0;k<8;k++){const q=at(pts,(t*(20+p.I*30)+k*len/8)%len);dot(q[0],q[1],3.5,css('--hot'))}tx('S',x0-30,cy);tx('N',x1+30,cy)}
+  g.strokeStyle=css('--mut');ln(30,fy,W-30,fy);g.fillStyle=css('--mut');for(let i=0;i<10;i++){const lift=i<o.n;g.fillRect(lift?x1+4:x1-80+i*18,lift?cy+16+i*9:fy-5,14,5)}}},
+{id:'motor',grp:'H',km:'ម៉ូទ័រចរន្តផ្ទាល់',en:'DC motor',fx:'τ = N · B · I · A · cos θ',fn:'(កម្លាំងលើខ្សែ F = B I l · force on a wire)',
+ tip:'សាកល្បង: ចរន្តក្នុងដែនម៉ាញេទិច ទទួលកម្លាំងរុញ ហើយរ៉ូទ័របង្វិល។ បង្កើន B, I ឬ N ដើម្បីបង្វិលកាន់តែខ្លាំង។ · Try it: a current in a magnetic field feels a force, so the rotor turns. Raise B, I or N for more torque.',
+ par:[['B','ដែនម៉ាញេទិច · Field B (T)',.1,1,.05,.5],['I','ចរន្ត · Current I (A)',.5,10,.5,4],['N','ចំនួនរង្វិល · Coil turns N',1,50,1,10],['A','ក្រឡាផ្ទៃរ៉ូទ័រ · Coil area (cm²)',10,100,5,40]],
+ out:p=>({tm:p.N*p.B*p.I*p.A*1e-4}),
+ res:o=>[['កម្លាំងបង្វិលអតិបរមា · Max torque',o.tm.toFixed(3)+' N·m']],
+ draw(p,t){const o=this.out(p),cx=W/2,cy=H*.45,R=Math.min(W,H)*.14,a=-Math.max(.8,Math.min(6,o.tm*25))*t,mw=R*.8;
+  g.fillStyle='#ef4444';g.fillRect(cx-R*1.5-mw,cy-R*1.1,mw,R*2.2);g.fillStyle='#3b82f6';g.fillRect(cx+R*1.5,cy-R*1.1,mw,R*2.2);g.fillStyle='#fff';tx('N',cx-R*1.5-mw/2,cy);tx('S',cx+R*1.5+mw/2,cy);
+  g.fillStyle=g.strokeStyle=css('--mut');g.globalAlpha=.6;[-.6,0,.6].forEach(y=>ar(cx-R*1.4,cy+y*R,cx+R*1.4,cy+y*R));g.globalAlpha=1;
+  const C=[[cx+R*Math.cos(a),cy+R*Math.sin(a)],[cx-R*Math.cos(a),cy-R*Math.sin(a)]];g.strokeStyle=css('--ink');g.lineWidth=5;ln(C[0][0],C[0][1],C[1][0],C[1][1]);g.lineWidth=2;
+  const len=22+p.B*p.I*3;C.forEach(c=>{const sx=c[0]>=cx?1:-1;g.fillStyle=css('--card');g.beginPath();g.arc(c[0],c[1],9,0,7);g.fill();g.strokeStyle=css('--ink');g.stroke();g.fillStyle=css('--ink');
+   if(sx>0)dot(c[0],c[1],2.5,css('--ink'));else tx('×',c[0],c[1]+1);g.fillStyle=g.strokeStyle=css('--hot');g.lineWidth=3;ar(c[0],c[1]-sx*12,c[0],c[1]-sx*(12+len));g.lineWidth=2});
+  g.fillStyle=css('--ink');tx('τ = '+(o.tm*Math.abs(Math.cos(a))).toFixed(3)+' N·m',cx,cy+R*1.9)}},
+{id:'gen',grp:'H',km:'ម៉ាស៊ីនបង្កើតចរន្ត',en:'AC generator',fx:'e = N · B · A · ω · sin ωt',fn:'(ω = 2πf · ច្បាប់ហ្វារ៉ាដេ · Faraday law)',
+ tip:'សាកល្បង: បង្វិលរង្វិលខ្សែក្នុងដែនម៉ាញេទិច បង្កើតវ៉ុលរលក។ វិលលឿន ឬរង្វិលច្រើន ឱ្យវ៉ុលខ្ពស់។ · Try it: turning a coil in a magnetic field makes a wave of voltage. Faster turning or more turns gives a higher voltage.',
+ par:[['N','ចំនួនរង្វិល · Coil turns N',1,100,1,20],['B','ដែនម៉ាញេទិច · Field B (T)',.1,1,.05,.5],['f','ប្រេកង់បង្វិល · Rotation f (Hz)',.5,5,.1,1],['A','ក្រឡាផ្ទៃ · Coil area (cm²)',10,200,10,50]],
+ out:p=>({Em:p.N*p.B*p.A*1e-4*6.2832*p.f}),
+ res:(o,p)=>[['វ៉ុលអតិបរមា · Peak voltage',o.Em.toFixed(2)+' V'],['វ៉ុលប្រសិទ្ធ · RMS voltage',(o.Em/Math.SQRT2).toFixed(2)+' V'],['ខួប · Period',(1/P.f).toFixed(2)+' s']],
+ draw(p,t){const o=this.out(p),w=6.2832*p.f,cx=W*.2,cy=H*.35,R=Math.min(W,H)*.1,a=w*t+Math.PI/2,x0=W*.42,x1=W*.95,gy=H*.68,amp=H*.2*Math.max(.15,Math.min(1,o.Em/60));
+  g.fillStyle='#ef4444';g.fillRect(cx-R*2.1,cy-R*1.3,R*.7,R*2.6);g.fillStyle='#3b82f6';g.fillRect(cx+R*1.4,cy-R*1.3,R*.7,R*2.6);g.fillStyle='#fff';tx('N',cx-R*1.75,cy);tx('S',cx+R*1.75,cy);
+  g.strokeStyle=css('--ink');g.lineWidth=4;ln(cx-R*Math.cos(a),cy-R*Math.sin(a),cx+R*Math.cos(a),cy+R*Math.sin(a));g.lineWidth=2;dot(cx+R*Math.cos(a),cy+R*Math.sin(a),6,css('--hot'));dot(cx,cy,4,css('--ink'));
+  g.strokeStyle=css('--line');ln(x0,gy,x1,gy);ln(x0,gy-amp,x0,gy+amp);g.fillStyle=css('--mut');tx('+'+o.Em.toFixed(1)+' V',x0-6,gy-amp,'right');tx('−',x0-6,gy+amp,'right');
+  g.strokeStyle=css('--acc');g.lineWidth=3;g.beginPath();for(let i=0;i<=160;i++){const s=i/160,y=gy-amp*Math.sin(w*t-(1-s)*18.85);i?g.lineTo(x0+(x1-x0)*s,y):g.moveTo(x0+(x1-x0)*s,y)}g.stroke();g.lineWidth=2;
+  dot(x1,gy-amp*Math.sin(w*t),6,css('--hot'));g.fillStyle=css('--ink');tx('V = '+(o.Em*Math.sin(w*t)).toFixed(1)+' V',cx,cy+R*2.2)}}
+];
+const GR=[['M','ចលនា','Motion'],['T','គ្រឿងយន្តសាមញ្ញ','Simple machines'],['G','ម៉ាស៊ីន','Engines'],['H','ម៉ាញេទិច និងម៉ូទ័រ','Magnets & motors'],['E','អគ្គិសនី','Electricity'],['W','រលក និងពន្លឺ','Waves & light'],['F','សារធាតុរាវ','Fluids']];
+let W=0,H=0,cur,P={},T=0,paused=false,last=0;
+function pick(i){cur=S[i];P={};cur.par.forEach(q=>P[q[0]]=q[5]);T=0;
+ $('grps').innerHTML=GR.map(x=>`<button data-g="${x[0]}" class="${x[0]==cur.grp?'on':''}">${x[1]} · ${x[2]}</button>`).join('');
+ $('tabs').innerHTML=S.map((s,j)=>s.grp==cur.grp?`<button data-i="${j}" class="${j==i?'on':''}">${s.km} · ${s.en}</button>`:'').join('');
+ $('fx').innerHTML=`${cur.fx}<small>${cur.fn}</small>`;$('tip').textContent=cur.tip;
+ $('sl').innerHTML=cur.par.map(q=>`<div class="sl"><label>${q[1]} <b id="v_${q[0]}">${q[5]}</b></label><input type="range" data-k="${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}" value="${q[5]}" aria-label="${q[1]}"></div>`).join('');
+ results()}
+function results(){$('out').innerHTML=cur.res(cur.out(P)).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
+$('tabs').onclick=e=>{const i=e.target.dataset.i;if(i!=null)pick(+i)};
+$('grps').onclick=e=>{const k=e.target.dataset.g;if(k)pick(S.findIndex(s=>s.grp==k))};
+$('sl').oninput=e=>{const k=e.target.dataset.k;if(!k)return;P[k]=+e.target.value;$('v_'+k).textContent=P[k];if(cur.id=='proj'||cur.id=='force')T=0;results()};
+$('rs').onclick=()=>T=0;
+$('pz').onclick=()=>{paused=!paused;$('pz').textContent=paused?'បន្ត · Resume':'ផ្អាក · Pause'};
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!paused)T+=dt;if(!W)return;
+ g.clearRect(0,0,W,H);g.lineWidth=2;g.strokeStyle=g.fillStyle=css('--ink');g.font='600 14px "Bricolage Grotesque","Noto Sans Khmer",system-ui,sans-serif';g.textBaseline='middle';cur.draw(P,T)}
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(fit).observe(cv.parentNode);if(document.fonts)document.fonts.load('600 14px "Noto Sans Khmer"','ក').catch(()=>{});pick(0);fit();requestAnimationFrame(frame);
+</script>
+  <script data-goatcounter="https://chhoyed.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+
+</html>

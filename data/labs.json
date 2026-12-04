@@ -14,11 +14,12 @@
     "id": "physics",
     "name": "Physics Lab",
     "name_km": "មន្ទីរពិសោធន៍រូបវិទ្យា",
-    "tagline": "Experiment with motion, forces and waves.",
-    "tagline_km": "ពិសោធន៍ជាមួយចលនា កម្លាំង និងរលក។",
+    "tagline": "19 experiments: projectiles, simple machines, engines, magnets, motors, circuits, waves and more.",
+    "tagline_km": "ពិសោធន៍ ១៩៖ ចលនា គ្រឿងយន្តសាមញ្ញ ម៉ាស៊ីន មេដែក ម៉ូទ័រ សៀគ្វី និងរលក។",
     "color": "#4f46e5",
     "icon": "F=ma",
-    "status": "soon"
+    "status": "live",
+    "url": "labs/physics.html"
   },
   {
     "id": "chemistry",
