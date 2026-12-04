@@ -2493,3 +2493,14 @@ footer.wrap {
     opacity: .8;
     cursor: progress
 }
+
+/* ---- Labs page ---- */
+.card.soon {
+    opacity: .62;
+    cursor: default
+}
+
+.card.soon:hover {
+    transform: none;
+    border-color: var(--line)
+}

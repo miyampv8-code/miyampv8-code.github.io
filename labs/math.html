@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Math Lab (មន្ទីរពិសោធន៍គណិតវិទ្យា): free online 2D and 3D graphing calculator | CHHOYED</title>
+  <meta name="description"
+    content="Type an equation and see its graph in 2D or 3D. Curves, surfaces, inequalities, polar, vectors, with sliders to tune the values. Free, works on phones. វាយសមីការ មើលក្រាហ្វ។">
+  <link rel="canonical" href="https://miyampv8-code.github.io/labs/math.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CHHOYED">
+  <meta property="og:title"
+    content="Math Lab (មន្ទីរពិសោធន៍គណិតវិទ្យា): free online 2D and 3D graphing calculator | CHHOYED">
+  <meta property="og:description"
+    content="Type an equation and see its graph in 2D or 3D. Curves, surfaces, inequalities, polar, vectors, with sliders to tune the values. Free, works on phones. វាយសមីការ មើលក្រាហ្វ។">
+  <meta property="og:url" content="https://miyampv8-code.github.io/labs/math.html">
+  <meta property="og:image" content="https://miyampv8-code.github.io/images/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title"
+    content="Math Lab (មន្ទីរពិសោធន៍គណិតវិទ្យា): free online 2D and 3D graphing calculator | CHHOYED">
+  <meta name="twitter:description"
+    content="Type an equation and see its graph in 2D or 3D. Curves, surfaces, inequalities, polar, vectors, with sliders to tune the values. Free, works on phones. វាយសមីការ មើលក្រាហ្វ។">
+  <meta name="twitter:image" content="https://miyampv8-code.github.io/images/og-banner.png">
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CHHOYED Math Lab","url":"https://miyampv8-code.github.io/labs/math.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true}</script>
+  <script>try { var t = localStorage.getItem("chhoyed-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t } catch (e) { }</script>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#5b3df5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Noto+Sans+Khmer:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/lab.css">
+  <style>
+    /* only what is special to the Math Lab */
+    #eq {
+      font-size: 17px;
+      font-family: ui-monospace, Menlo, monospace
+    }
+
+    .keys {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin: -2px 0 10px
+    }
+
+    .keys button {
+      min-width: 34px;
+      padding: 5px 8px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px
+    }
+
+    .keys button:hover {
+      border-color: var(--ac)
+    }
+
+    .h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 13px
+    }
+
+    .h i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex: none
+    }
+
+    .h span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .h button {
+      border: 0;
+      background: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--mut)
+    }
+
+    .p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    .p b {
+      width: 22px;
+      font-family: ui-monospace, Menlo, monospace
+    }
+
+    .p input[type=range] {
+      flex: 1;
+      min-width: 0
+    }
+
+    .p input[type=number] {
+      width: 72px;
+      padding: 4px 6px
+    }
+  </style>
+</head>
+
+<body>
+  <header class="lab-top">
+    <a class="logo" href="../index.html#/"><img src="../images/logo.svg" width="30" height="30" alt="">CHHOYED</a>
+    <span class="crumb"><a href="../labs.html">មន្ទីរពិសោធន៍ <span class="en">· Labs</span></a> › <b>Math Lab</b></span>
+    <span class="sp"></span>
+    <button id="theme" class="tbtn" type="button" aria-label="Switch theme"></button>
+  </header>
+  <div class="app">
+    <aside>
+      <h1>មន្ទីរពិសោធន៍គណិតវិទ្យា</h1>
+      <p class="sub">Math Lab · វាយសមីការ រួចកែតម្លៃ · type an equation, then tune the values</p>
+      <div class="seg"><button id="d2">២វិមាត្រ · 2D</button><button id="d3">៣វិមាត្រ · 3D</button></div>
+      <label>សមីការ · Equation
+        <input type="text" id="eq" value="x^2+y^2=r^2" autocomplete="off" autocapitalize="off"
+          spellcheck="false"></label>
+      <div class="keys" id="keys"></div>
+      <div class="row">
+        <label>t min<input type="number" id="t0" value="0" step="any"></label>
+        <label>t max<input type="number" id="t1" value="6.2832" step="any"></label>
+      </div>
+      <p class="help">t ប្រើសម្រាប់ខ្សែកោង · used for curves, e.g. (cos(t), sin(t), t/3)</p>
+      <div class="row">
+        <button class="btn pri" id="add">គូស · Draw</button>
+        <button class="btn" id="rv">កំណត់ទិដ្ឋភាព · Reset view</button>
+        <button class="btn" id="clr">លុបទាំងអស់ · Clear</button>
+      </div>
+      <div id="err" class="err" role="alert"></div>
+      <div class="help">គំរូ · Examples (click)</div>
+      <div class="chips" id="chips"></div>
+      <p class="help">ប្រភេទសមីការ · Types: y=f(x) · z=f(x,y) · implicit x^2+y^2=r^2 · inequality y&gt;x^2 · polar
+        r=2*sin(3*theta) · parametric (cos(t), sin(t), t/3) · piecewise ifelse(x&lt;0,-x,x^2) · vec(2,3,4) · pt(1,2,3).
+        ដាក់ច្រើនដោយបំបែកដោយ ; · separate several with ;<br>អក្សរក្រៅពី x y z t (r a b m …) ជាតម្លៃកែបាន · other letters
+        become sliders. log = base 10, ln = natural. ក្នុង 3D វិសមភាពបង្ហាញតែផ្ទៃព្រំដែន · in 3D inequalities show the
+        boundary only.</p>
+      <ul id="list" class="items"></ul>
+    </aside>
+    <main><canvas id="cv" role="img" aria-label="Graph"></canvas>
+      <div class="hint" id="hint"></div>
+    </main>
+  </div>
+  <script src="../js/lab.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const cv = $('cv'), g = cv.getContext('2d');
+    let dim = 2, objs = [], W = 0, H = 0, ci = 0;
+    const V0 = { s: 50, ox: 0, oy: 0, yaw: -.8, pit: .5, s3: 42 }, R = 6;
+    let V = { ...V0 };
+    const COL = ['#e11d48', '#2563eb', '#16a34a', '#d97706', '#9333ea', '#0891b2'];
+    const PRE = {
+      2: [['វង់ · circle', 'x^2+y^2=r^2'], ['បន្ទាត់ · line', 'y=m*x+b'], ['រលក · wave', 'y=a*sin(b*x)'], ['ប៉ារ៉ាបូល · parabola', 'y=a*x^2'], ['ខ្សែកោង · curve', '(cos(t), sin(2*t))', 0, 6.2832], ['វ៉ិចទ័រ · vector', 'vec(3,2)']],
+      3: [['ស្វ៊ែ · sphere', 'x^2+y^2+z^2=r^2'], ['គូប · cube', 'max(abs(x),abs(y),abs(z))=a'], ['ស៊ីឡាំង · cylinder', 'x^2+y^2=r^2'], ['បន្ទាត់ · line', '(1+2*t, t, 3*t)', -3, 3], ['រលក · wave', 'z=a*sin(x)*cos(y)'], ['ហេលីក · helix', '(cos(t), sin(t), t/3)', 0, 12], ['ប្លង់ · plane', 'x+y+z=a'], ['វ៉ិចទ័រ · vector', 'vec(2,3,4)']]
+    };
+    PRE[2].splice(5, 0, ['ប៉ូឡែ · polar', 'r=2*sin(3*theta)', 0, 6.2832], ['វិសមភាព · inequality', 'y>x^2'], ['ដោយផ្នែក · piecewise', 'y=ifelse(x<0,-x,x^2)']); PRE[3].splice(3, 0, ['កោណ · cone', 'x^2+y^2=z^2'], ['ប៉ារ៉ាបូឡូអ៊ីត · paraboloid', 'z=x^2+y^2']);
+    const css = n => getComputedStyle(document.documentElement).getPropertyValue(n);
+    const esc = s => s.replace(/[<&]/g, c => c == '<' ? '&lt;' : '&amp;');
+    const M = Object.create(Math); Object.assign(M, { e: Math.E, sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), cot: x => 1 / Math.tan(x), fact: n => { let r = 1; for (let i = 2; i <= n; i++)r *= i; return r }, mod: (a, b) => ((a % b) + b) % b, ifelse: (c, a, b) => c ? a : b, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan });
+    const prep = e => e.replace(/θ/g, 't').replace(/π/g, 'PI').replace(/√\s*([a-zA-Z0-9.]+)/g, 'sqrt($1)').replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\|([^|]+)\|/g, 'abs($1)').replace(/\bpi\b/gi, 'PI').replace(/\bln\(/g, '§(').replace(/\blog\(/g, 'log10(').replace(/§\(/g, 'log(').replace(/\b[xyz]{2,3}\b/g, m => m.split('').join('*')).replace(/\b([xyzt])\s*\(/g, '$1*(')
+      .replace(/(\d|\))\s*(?=[a-zA-Z_(])(?![eE][\d+-])/g, '$1*').replace(/\^/g, '**')
+      .replace(/-(\w+\([^()]*\)|\w+(?:\.\d+)?|\([^()]*\))\*\*(\w+\([^()]*\)|\w+(?:\.\d+)?|\([^()]*\))/g, '-($1**$2)');
+    const fn = (a, e) => new Function('M', ...a, 'with(M){return (' + e + ')}');
+    const mk = (o, e) => { const f = fn(['x', 'y', 'z', 't', ...o.names], e); return (x, y, z, t) => f(M, x, y, z, t, ...o.names.map(k => o.pv[k])) };
+    const split = a => { const r = []; let d = 0, b = ''; for (const ch of a) { if (ch == '(') d++; if (ch == ')') d--; if (ch == ',' && !d) { r.push(b); b = '' } else b += ch } r.push(b); return r };
+    function build(s) {
+      s = s.trim(); if (!s) throw 'សូមវាយសមីការ · type an equation';
+      const o = { c: COL[ci++ % 6], dim, s, pv: {}, names: [] }; let m, parts;
+      if (m = s.match(/^(vec|pt)\s*\((.*)\)$/i)) { o.kind = m[1].toLowerCase(); parts = split(m[2]) }
+      else if (/^\(.*\)$/.test(s) && split(s.slice(1, -1)).length > 1) { o.kind = 'curve'; parts = split(s.slice(1, -1)) }
+      else if (dim == 2 && /^\s*r\s*=.*(theta|θ)/i.test(s)) { o.kind = 'curve'; const rr = '(' + s.split('=')[1].replace(/theta|θ/gi, 't') + ')'; parts = [rr + '*cos(t)', rr + '*sin(t)'] }
+      else if (!/ifelse/.test(s) && (m = s.match(/^(.*?)(<=|>=|≤|≥|<|>)(.*)$/))) { o.kind = 'imp'; o.ineq = /[>≥]/.test(m[2]) ? 1 : -1; parts = [m[1] + '-(' + m[3] + ')'] }
+      else {
+        const q = s.includes('=') ? s.split('=') : [dim == 3 ? 'z' : 'y', s], l = q[0].trim();
+        if (l == (dim == 3 ? 'z' : 'y')) { o.kind = 'func'; parts = [q[1]] } else { o.kind = 'imp'; parts = [l + '-(' + q[1] + ')'] }
+      }
+      if (o.kind != 'func' && o.kind != 'imp') { if (parts.length > 3) throw 'ច្រើនពេក · too many parts'; while (parts.length < 3) parts.push('0') }
+      const pr = parts.map(prep), ids = new Set();
+      pr.forEach(e => (e.match(/[a-zA-Z_]\w*/g) || []).forEach(k => { if (!(k in M) && !['x', 'y', 'z', 't'].includes(k)) ids.add(k) }));
+      o.names = [...ids]; o.names.forEach(k => o.pv[k] = 2);
+      o.f = pr.map(e => mk(o, e));
+      o.f.forEach(f => { if (typeof f(1, 1, 1, 1) !== 'number') throw 'សមីការមិនត្រឹមត្រូវ · invalid equation' });
+      o.t0 = +$('t0').value; o.t1 = +$('t1').value;
+      return o
+    }
+    function P(x, y, z) {
+      if (dim == 2) return [W / 2 + (x - V.ox) * V.s, H / 2 - (y - V.oy) * V.s];
+      const c = Math.cos(V.yaw), s = Math.sin(V.yaw), x1 = x * c - y * s, y1 = x * s + y * c;
+      return [W / 2 + x1 * V.s3, H / 2 - (z * Math.cos(V.pit) + y1 * Math.sin(V.pit)) * V.s3]
+    }
+    function line(a, b, c, w, d) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.strokeStyle = c; g.lineWidth = w || 1; g.setLineDash(d || []); g.stroke(); g.setLineDash([]) }
+    function poly(pts, c, w) { g.beginPath(); let on = false, ly = 0; for (const p of pts) { if (!isFinite(p[0]) || !isFinite(p[1]) || Math.abs(p[1]) > 1e5) { on = false; continue } if (on && Math.abs(p[1] - ly) > H * 1.2) on = false; on ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); on = true; ly = p[1] } g.strokeStyle = c; g.lineWidth = w; g.stroke() }
+    function arrow(a, b, c) { line(a, b, c, 2.5); const n = Math.atan2(b[1] - a[1], b[0] - a[0]), h = 11; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - h * Math.cos(n - .4), b[1] - h * Math.sin(n - .4)); g.lineTo(b[0] - h * Math.cos(n + .4), b[1] - h * Math.sin(n + .4)); g.closePath(); g.fillStyle = c; g.fill() }
+    function txt(s, p, c, dx, dy) { g.fillStyle = c; g.font = '13px "Noto Sans Khmer",system-ui,sans-serif'; g.fillText(s, p[0] + (dx == null ? 6 : dx), p[1] + (dy == null ? -6 : dy)) }
+    function contour(h, u0, u1, v0, v1, N, map, c, w) {
+      const du = (u1 - u0) / N, dv = (v1 - v0) / N, G = [];
+      for (let i = 0; i <= N; i++) { G[i] = []; for (let j = 0; j <= N; j++)G[i][j] = h(u0 + i * du, v0 + j * dv) }
+      g.beginPath();
+      for (let i = 0; i < N; i++)for (let j = 0; j < N; j++) {
+        const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], pts = [];
+        for (let k = 0; k < 4; k++) {
+          const [a, b] = q[k], [e, d] = q[(k + 1) % 4], fp = G[a][b], fq = G[e][d];
+          if (isFinite(fp) && isFinite(fq) && (fp < 0) != (fq < 0)) { const t = fp / (fp - fq); pts.push(map(u0 + (a + (e - a) * t) * du, v0 + (b + (d - b) * t) * dv)) }
+        }
+        for (let k = 0; k + 1 < pts.length; k += 2) { g.moveTo(pts[k][0], pts[k][1]); g.lineTo(pts[k + 1][0], pts[k + 1][1]) }
+      }
+      g.strokeStyle = c; g.lineWidth = w; g.stroke()
+    }
+    function grid2() {
+      const s = V.s, raw = 70 / s, m = Math.pow(10, Math.floor(Math.log10(raw))); let st = m;
+      for (const k of [1, 2, 5, 10]) { st = m * k; if (st >= raw) break }
+      const x0 = V.ox - W / 2 / s, x1 = V.ox + W / 2 / s, y0 = V.oy - H / 2 / s, y1 = V.oy + H / 2 / s, ln = css('--ln'), mu = css('--mut');
+      for (let i = Math.ceil(x0 / st); i <= x1 / st; i++) { const x = i * st; line(P(x, y0), P(x, y1), i ? ln : mu, i ? 1 : 1.8); if (i) txt(+x.toFixed(6) + '', P(x, 0), mu, 3, 14) }
+      for (let i = Math.ceil(y0 / st); i <= y1 / st; i++) { const y = i * st; line(P(x0, y), P(x1, y), i ? ln : mu, i ? 1 : 1.8); if (i) txt(+y.toFixed(6) + '', P(0, y), mu, 5, -4) }
+      txt('x', P(x1, 0), css('--tx'), -14, -8); txt('y', P(0, y1), css('--tx'), 8, 14); txt('0', P(0, 0), mu, 5, 14)
+    }
+    function scene3() {
+      const mu = css('--mut'), ln = css('--ln'), tx = css('--tx');
+      for (let i = -R; i <= R; i++) { line(P(i, -R, 0), P(i, R, 0), ln); line(P(-R, i, 0), P(R, i, 0), ln) }
+      [[R, 0, 0, 'x'], [0, R, 0, 'y'], [0, 0, R, 'z']].forEach(([x, y, z, n]) => { line(P(-x, -y, -z), P(0, 0, 0), mu, 1.5, [4, 4]); arrow(P(0, 0, 0), P(x, y, z), mu); txt(n, P(x * 1.1, y * 1.1, z * 1.1), tx, -3, 4) });
+      for (let i = -R; i <= R; i++) { if (!i) continue;[[i, 0, 0, -4, 16], [0, i, 0, 8, 14], [0, 0, i, -16, 4]].forEach(([x, y, z, dx, dy]) => { const p = P(x, y, z); g.fillStyle = mu; g.beginPath(); g.arc(p[0], p[1], 2.5, 0, 7); g.fill(); txt('' + i, p, mu, dx, dy) }) }
+      txt('0', P(0, 0, 0), mu, -12, 14)
+    }
+    function draw() {
+      g.clearRect(0, 0, W, H); dim == 2 ? grid2() : scene3();
+      for (const o of objs) {
+        if (o.dim != dim) continue; const c = o.c, f = o.f;
+        if (o.kind == 'vec' || o.kind == 'pt') {
+          const p = f.map(h => h(0, 0, 0, 0)), q = P(p[0], p[1], p[2]), lb = '(' + p.slice(0, dim).map(n => +n.toFixed(2)).join(', ') + ')';
+          if (dim == 3) { line(q, P(p[0], p[1], 0), c, 1, [4, 4]); line(P(p[0], p[1], 0), P(0, 0, 0), c, 1, [4, 4]) }
+          if (o.kind == 'vec') arrow(P(0, 0, 0), q, c); else { g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fillStyle = c; g.fill() }
+          txt(lb, q, c)
+        }
+        else if (o.kind == 'curve') { const pts = [], n = 500; for (let i = 0; i <= n; i++) { const t = o.t0 + (o.t1 - o.t0) * i / n; pts.push(P(f[0](0, 0, 0, t), f[1](0, 0, 0, t), f[2](0, 0, 0, t))) } poly(pts, c, 2.5) }
+        else if (o.kind == 'func') {
+          if (dim == 2) { const pts = []; for (let i = 0; i <= W; i += 2) { const x = V.ox + (i - W / 2) / V.s; pts.push([i, H / 2 - (f[0](x, 0, 0, 0) - V.oy) * V.s]) } poly(pts, c, 2.5) }
+          else { const N = 24, M = 40; for (let i = 0; i <= N; i++) { const a = -R + 2 * R * i / N, l1 = [], l2 = []; for (let j = 0; j <= M; j++) { const b = -R + 2 * R * j / M; l1.push(P(a, b, f[0](a, b, 0, 0))); l2.push(P(b, a, f[0](b, a, 0, 0))) } poly(l1, c, 1.2); poly(l2, c, 1.2) } }
+        }
+        else if (dim == 2) { if (o.ineq) { g.fillStyle = c; g.globalAlpha = .22; for (let X = 0; X < W; X += 4)for (let Y = 0; Y < H; Y += 4)if (o.ineq * f[0](V.ox + (X + 2 - W / 2) / V.s, V.oy - (Y + 2 - H / 2) / V.s, 0, 0) >= 0) g.fillRect(X, Y, 4, 4); g.globalAlpha = 1 } contour((u, v) => f[0](u, v, 0, 0), V.ox - W / 2 / V.s, V.ox + W / 2 / V.s, V.oy - H / 2 / V.s, V.oy + H / 2 / V.s, 140, (u, v) => P(u, v, 0), c, 2.5) }
+        else {
+          for (let i = 0; i < 15; i++) {
+            const k = -R + 2 * R * i / 14;
+            contour((u, v) => f[0](u, v, k, 0), -R, R, -R, R, 44, (u, v) => P(u, v, k), c, 1.2);
+            contour((u, v) => f[0](k, u, v, 0), -R, R, -R, R, 44, (u, v) => P(k, u, v), c, 1.2);
+            contour((u, v) => f[0](u, k, v, 0), -R, R, -R, R, 44, (u, v) => P(u, k, v), c, 1.2)
+          }
+        }
+      }
+    }
+    function list() {
+      $('list').innerHTML = objs.map((o, i) => o.dim != dim ? '' : `<li><div class="h"><i style="background:${o.c}"></i><span>${esc(o.s)}</span><button data-del="${i}" aria-label="delete">×</button></div>${o.names.map(k => `<div class="p"><b>${k}</b><input type="range" min="-10" max="10" step="0.1" value="${o.pv[k]}" data-i="${i}" data-k="${k}"><input type="number" step="0.1" value="${o.pv[k]}" data-i="${i}" data-k="${k}"></div>`).join('')}</li>`).join('')
+    }
+    function fit() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw() }
+    function run(f) { try { f(); $('err').textContent = '' } catch (e) { $('err').textContent = 'កំហុស · Error: ' + (e.message || e) } list(); draw() }
+    function addP(p) { $('eq').value = p[1]; if (p[2] != null) { $('t0').value = p[2]; $('t1').value = p[3] } run(() => objs.push(build(p[1]))) }
+    function setDim(d) {
+      dim = d; $('d2').classList.toggle('on', d == 2); $('d3').classList.toggle('on', d == 3);
+      $('hint').textContent = d == 2 ? 'អូសដើម្បីរំកិល · រមូរ ឬច្បិចដើម្បីពង្រីក / drag to pan, scroll or pinch to zoom' : 'អូសដើម្បីបង្វិល · រមូរ ឬច្បិចដើម្បីពង្រីក / drag to rotate, scroll or pinch to zoom';
+      $('chips').innerHTML = PRE[d].map((p, i) => `<button data-p="${i}">${p[0]}</button>`).join('');
+      objs.some(o => o.dim == d) ? (list(), draw()) : addP(PRE[d][0])
+    }
+    $('d2').onclick = () => setDim(2); $('d3').onclick = () => setDim(3);
+    $('add').onclick = () => run(() => $('eq').value.split(/;|\n/).filter(s => s.trim()).forEach(s => objs.push(build(s))));
+    $('eq').onkeydown = e => { if (e.key == 'Enter') $('add').onclick() };
+    $('chips').onclick = e => { const i = e.target.dataset.p; if (i != null) addP(PRE[dim][+i]) };
+    const KEYS = ['x', 'y', 'z', 't', '^', '^2', '√(', 'π', 'sin(', 'cos(', 'tan(', 'abs(', 'ln(', 'log(', 'e', '(', ')', ',', '=', '<', '>', ';', '⌫'];
+    $('keys').innerHTML = KEYS.map(k => `<button data-k="${k}">${esc(k)}</button>`).join('');
+    $('keys').onclick = e => {
+      const k = e.target.dataset.k; if (k == null) return; const i = $('eq'), a = i.selectionStart, b = i.selectionEnd; i.focus();
+      if (k == '⌫') i.setRangeText('', a == b ? Math.max(0, a - 1) : a, b, 'end'); else i.setRangeText(k == '√(' ? 'sqrt(' : k, a, b, 'end')
+    };
+    $('rv').onclick = () => { V = { ...V0 }; draw() };
+    $('clr').onclick = () => { objs = objs.filter(o => o.dim != dim); list(); draw() };
+    $('list').onclick = e => { const i = e.target.dataset.del; if (i != null) { objs.splice(+i, 1); list(); draw() } };
+    $('list').oninput = e => {
+      const t = e.target, k = t.dataset.k; if (!k) return; const v = parseFloat(t.value); if (!isFinite(v)) return;
+      objs[+t.dataset.i].pv[k] = v; t.parentNode.querySelectorAll('input').forEach(x => { if (x !== t) x.value = v }); draw()
+    };
+    const zoom = k => { if (dim == 2) V.s = Math.min(2e4, Math.max(3, V.s * k)); else V.s3 = Math.min(400, Math.max(8, V.s3 * k)) };
+    const ptr = new Map(), pd = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) }; let pinch = 0;
+    cv.onpointerdown = e => { ptr.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); pinch = ptr.size == 2 ? pd() : 0 };
+    cv.onpointermove = e => {
+      const o = ptr.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptr.size == 2) { const d = pd(); if (pinch > 0 && d > 0) zoom(d / pinch); pinch = d; draw(); return }
+      if (dim == 2) { V.ox -= dx / V.s; V.oy += dy / V.s } else { V.yaw += dx * .01; V.pit = Math.max(-1.5, Math.min(1.5, V.pit + dy * .01)) } draw()
+    };
+    cv.onpointerup = cv.onpointercancel = e => { ptr.delete(e.pointerId); pinch = 0 };
+    cv.onwheel = e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015)); draw() };
+    new ResizeObserver(fit).observe(cv.parentNode); addEventListener('labtheme', draw);
+    matchMedia('(prefers-color-scheme:dark)').onchange = draw;
+    fit(); setDim(2);
+  </script>
+  <script data-goatcounter="https://chhoyed.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+
+</html>

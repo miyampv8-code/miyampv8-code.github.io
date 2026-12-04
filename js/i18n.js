@@ -17,6 +17,7 @@
     'See the roadmap': 'មើលផែនទីសិក្សា',
     'Try code in the playground': 'សាកល្បងសរសេរកូដក្នុង Playground',
     'Playground': 'កន្លែងសាកល្បងកូដ',
+    'Labs': 'មន្ទីរពិសោធន៍',
     '{n} min read': 'អាន {n} នាទី',
     'Print': 'បោះពុម្ព',
     'On this page': 'ក្នុងទំព័រនេះ',

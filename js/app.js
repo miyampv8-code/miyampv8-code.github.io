@@ -32,7 +32,7 @@ async function init() {
   renderNav();
 }
 function renderNav() {
-  nav.innerHTML = `<a href="#/">${tr('All')}</a>` + D.subjects.map(s => `<a href="#/subject/${esc(s.id)}">${esc(nm(s))}</a>`).join('') + `<a href="#/roadmap">${tr('Roadmap')}</a><a href="#/contact">${tr('Contact')}</a><a href="#/search">${tr('Search')}</a>`;
+  nav.innerHTML = `<a href="#/">${tr('All')}</a>` + D.subjects.map(s => `<a href="#/subject/${esc(s.id)}">${esc(nm(s))}</a>`).join('') + `<a href="#/roadmap">${tr('Roadmap')}</a><a href="labs.html">${tr('Labs')}</a><a href="#/contact">${tr('Contact')}</a><a href="#/search">${tr('Search')}</a>`;
 }
 
 const tOf = p => D.T[p.teacherId] || { id: '', name: 'Unknown teacher', title: '' };
@@ -386,7 +386,7 @@ function applyStatic() {
   const fp = document.querySelectorAll('footer p');
   if (fp[0]) fp[0].textContent = tr('Free lessons in coding, math and physics. Every lesson is posted by the CHHOYED team.');
   const ob = document.getElementById('offline-btn'); if (ob && !ob.dataset.busy) ob.textContent = tr('Save lessons for offline use');
-  if (fp[1]) fp[1].innerHTML = `<a href="about.html">${tr('About')}</a> · <a href="lessons/index.html">${tr('All lessons')}</a> · <a href="#/roadmap">${tr('Roadmap')}</a> · <a href="#/playground">${tr('Playground')}</a>`;
+  if (fp[1]) fp[1].innerHTML = `<a href="about.html">${tr('About')}</a> · <a href="lessons/index.html">${tr('All lessons')}</a> · <a href="#/roadmap">${tr('Roadmap')}</a> · <a href="#/playground">${tr('Playground')}</a> · <a href="labs.html">${tr('Labs')}</a>`;
 }
 const langBtn = document.getElementById('lang');
 if (langBtn && window.I18N) langBtn.addEventListener('click', () => { I18N.set(KMODE() ? 'en' : 'km'); if (D) renderNav(); applyStatic(); route(); });

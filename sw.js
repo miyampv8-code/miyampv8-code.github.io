@@ -8,12 +8,13 @@
 
    When you change THIS file (for example the list of shell files), also change VERSION below.
    For normal lesson or design changes you do not need to touch anything. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'chhoyed-' + VERSION;
 
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/style.css',
+  'css/style.css', 'css/lab.css', 'js/lab.js',
+  'labs.html', 'labs/math.html',
   'js/app.js', 'js/i18n.js', 'js/tryit.js', 'js/helpful.js', 'js/reader.js', 'js/playground.js', 'js/page.js',
   'js/vendor/marked.min.js', 'js/vendor/purify.min.js', 'js/vendor/highlight.min.js', 'js/vendor/atom-one-dark.min.css',
   'data/subjects.json', 'data/posts.json', 'data/teachers.json', 'data/roadmap.json',

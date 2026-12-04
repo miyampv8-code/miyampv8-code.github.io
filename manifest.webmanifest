@@ -9,13 +9,39 @@
   "theme_color": "#5b3df5",
   "lang": "en",
   "icons": [
-    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Learning roadmap", "url": "./index.html#/roadmap" },
-    { "name": "Playground", "url": "./index.html#/playground" },
-    { "name": "Search lessons", "url": "./index.html#/search" }
+    {
+      "name": "Learning roadmap",
+      "url": "./index.html#/roadmap"
+    },
+    {
+      "name": "Playground",
+      "url": "./index.html#/playground"
+    },
+    {
+      "name": "Labs",
+      "url": "./labs.html"
+    },
+    {
+      "name": "Search lessons",
+      "url": "./index.html#/search"
+    }
   ]
 }
