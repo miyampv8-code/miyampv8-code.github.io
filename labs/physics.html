@@ -171,6 +171,7 @@
       <div class="chips" id="tabs" style="margin-top:8px"></div>
       <div class="fx" id="fx"></div>
       <div id="sl"></div>
+      <div id="ui"></div>
       <h2>លទ្ធផល · Results</h2>
       <table>
         <tbody id="out"></tbody>
@@ -231,23 +232,90 @@
         }
       },
       {
-        id: 'circ', grp: 'E', km: 'សៀគ្វីអគ្គិសនី', en: 'Electric circuit', fx: 'V = I · R', fn: 'P = V · I',
-        tip: 'សាកល្បង: ប្តូរទៅប៉ារ៉ាឡែល (១) ហើយមើលភាពធន់សរុប៖ វាតូចជាងធន់នីមួយៗ។ · Try it: switch to parallel (1). The total resistance becomes smaller than either resistor.',
-        par: [['V', ' វ៉ុល · Voltage V (V)', 1, 24, 1, 12], ['r1', 'ធន់ទី១ · R₁ (Ω)', 1, 100, 1, 10], ['r2', 'ធន់ទី២ · R₂ (Ω)', 1, 100, 1, 20], ['pm', '០ = ស៊េរី series · ១ = ប៉ារ៉ាឡែល parallel', 0, 1, 1, 0]],
-        out(p) { const s = !p.pm, R = s ? p.r1 + p.r2 : p.r1 * p.r2 / (p.r1 + p.r2), i1 = s ? p.V / R : p.V / p.r1, i2 = s ? i1 : p.V / p.r2; return { R, I: s ? i1 : i1 + i2, i1, i2, v1: i1 * p.r1, v2: i2 * p.r2, P: p.V * (s ? i1 : i1 + i2) } },
-        res: o => [['ភាពធន់សរុប · Total R', o.R.toFixed(1) + ' Ω'], ['ចរន្តសរុប · Total current I', o.I.toFixed(2) + ' A'], ['វ៉ុល R₁ · R₂', o.v1.toFixed(1) + ' · ' + o.v2.toFixed(1) + ' V'], ['ថាមពល · Power P', o.P.toFixed(1) + ' W']],
-        draw(p, t) {
-          const o = this.out(p), L = 60, R = W - 60, ty = H * .25, by = H * .75, my = (ty + by) / 2, sp = (i) => 20 + Math.min(i, 10) * 22; g.strokeStyle = css('--ink'); g.lineWidth = 2;
-          const loops = [];
-          if (!p.pm) { loops.push([[[L, my], [L, ty], [R, ty], [R, by], [L, by], [L, my]], o.I]); ln(L, ty, R, ty); ln(R, ty, R, by); ln(R, by, L, by); ln(L, by, L, my + 18); ln(L, my - 18, L, ty) }
-          else {
-            const x1 = L + (R - L) * .4, x2 = L + (R - L) * .75; ln(L, ty, x2, ty); ln(L, by, x2, by); ln(L, ty, L, my - 18); ln(L, my + 18, L, by); ln(x1, ty, x1, by); ln(x2, ty, x2, by);
-            loops.push([[[L, my], [L, ty], [x1, ty], [x1, by], [L, by], [L, my]], o.i1]); loops.push([[[L, my], [L, ty], [x2, ty], [x2, by], [L, by], [L, my]], o.i2])
+        id: 'build', grp: 'E', km: 'សៀគ្វីអគ្គិសនី (សាងសង់ខ្លួនឯង)', en: 'Circuit builder', fx: 'V = I · R', fn: 'P = V · I',
+        tip: 'សាកល្បង: ជ្រើសផ្នែក ហើយចុចលើខ្សែក្រឡាដើម្បីដាក់ (ខ្សែអូសបាន)។ ចុចប៊ូតុងដើម្បីបើក/បិទ។ ជ្រើសផ្នែកដើម្បីប្តូរតម្លៃ ឬលុប។ អំពែរម៉ែតត្រូវដាក់ស៊េរី វ៉ុលម៉ែតដាក់ប៉ារ៉ាឡែល។ · Try it: pick a part, then click a grid line to place it (drag to draw wire). Click a switch to open or close it. Select a part to change its value or delete it. An ammeter goes in series, a voltmeter in parallel.',
+        par: [], C: 9, R: 5, els: {}, tool: 'sel', sel: null, hov: null, dn: 0, last: null, lay: null, rk: '',
+        ui: `<h2>ផ្នែក · Parts</h2><div class="chips" id="pal"></div><div id="selp"></div><div class="row"><button class="btn" data-pre="s">ស៊េរី · Series</button><button class="btn" data-pre="p">ប៉ារ៉ាឡែល · Parallel</button><button class="btn" data-pre="c">សម្អាត · Clear</button></div>`,
+        init() {
+          const TL = [['sel', 'ជ្រើស · Select'], ['wire', 'ខ្សែ · Wire'], ['bat', 'ថ្ម · Battery'], ['res', 'ធន់ · Resistor'], ['bulb', 'ចង្កៀង · Bulb'], ['sw', 'ប៊ូតុង · Switch'], ['amm', 'អំពែរម៉ែត · Ammeter'], ['volt', 'វ៉ុលម៉ែត · Voltmeter'], ['del', 'លុប · Erase']], pal = $('pal');
+          pal.innerHTML = TL.map(([k, l]) => `<button data-t="${k}" class="${k == this.tool ? 'on' : ''}">${l}</button>`).join('');
+          pal.onclick = e => { const k = e.target.dataset.t; if (k) { this.tool = k; pal.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t == k)) } };
+          $('ui').querySelectorAll('[data-pre]').forEach(b => b.onclick = () => this.pre(b.dataset.pre));
+          const sp = $('selp');
+          sp.oninput = e => { const E = this.els[this.sel]; if (E && e.target.id == 'vs') { E.v = +e.target.value; $('vv').textContent = E.v } };
+          sp.onclick = e => { const E = this.els[this.sel]; if (!E) return; if (e.target.id == 'tg') { if (E.t == 'bat') E.flip ^= 1; else E.on ^= 1 } if (e.target.id == 'dl') { delete this.els[this.sel]; this.sel = null } this.updSel() };
+          if (!this.loaded) { this.loaded = 1; this.pre('s') } else { this.updSel(); results() }
+        },
+        pre(k) {
+          this.els = {}; this.sel = null; const C = this.C, put = (r1, c1, r2, c2, ty) => { const dr = Math.sign(r2 - r1), dc = Math.sign(c2 - c1), n = Math.abs(r2 - r1) + Math.abs(c2 - c1); for (let i = 0; i < n; i++) { const a = (r1 + dr * i) * C + c1 + dc * i, b = a + dr * C + dc, lo = Math.min(a, b), hi = Math.max(a, b), t = ty[i] || 'wire'; this.els[lo + '-' + hi] = { t, a: lo, b: hi, v: { bat: 9, res: 20, bulb: 10 }[t] || 0, flip: 0, on: 1 } } };
+          if (k == 's') { put(1, 1, 1, 7, ['wire', 'wire', 'bulb', 'wire', 'bulb', 'wire']); put(1, 7, 4, 7, []); put(4, 7, 4, 1, ['wire', 'wire', 'sw']); put(4, 1, 1, 1, ['wire', 'bat', 'wire']) }
+          if (k == 'p') { put(1, 1, 1, 7, ['wire', 'sw']); put(4, 7, 4, 1, []); put(4, 1, 1, 1, ['wire', 'bat', 'wire']); put(1, 4, 4, 4, ['wire', 'bulb', 'wire']); put(1, 7, 4, 7, ['wire', 'res', 'wire']) }
+          this.updSel(); results()
+        },
+        solve() {
+          const N = this.C * this.R, L = Object.values(this.els).filter(e => e.t != 'sw' || e.on), V = L.filter(e => e.t == 'bat'), M = N + V.length, A = Array.from({ length: M }, () => Array(M + 1).fill(0)),
+          gc = e => 1 / ({ wire: .01, amm: .01, sw: .01, volt: 1e7 }[e.t] || e.v);
+          L.forEach(e => { if (e.t == 'bat') return; const q = gc(e); A[e.a][e.a] += q; A[e.b][e.b] += q; A[e.a][e.b] -= q; A[e.b][e.a] -= q });
+          for (let i = 0; i < N; i++)A[i][i] += 1e-9;
+          V.forEach((e, j) => { const m = N + j, pp = e.flip ? e.a : e.b, n = e.flip ? e.b : e.a; A[pp][m] += 1; A[n][m] -= 1; A[m][pp] += 1; A[m][n] -= 1; A[m][M] = e.v });
+          for (let c = 0; c < M; c++) { let r = c; for (let i = c + 1; i < M; i++)if (Math.abs(A[i][c]) > Math.abs(A[r][c])) r = i;[A[c], A[r]] = [A[r], A[c]]; const d = A[c][c]; if (Math.abs(d) < 1e-14) continue; for (let k = c; k <= M; k++)A[c][k] /= d; for (let i = 0; i < M; i++)if (i != c) { const f = A[i][c]; if (f) for (let k = c; k <= M; k++)A[i][k] -= f * A[c][k] } }
+          const x = A.map(r => r[M]); let ib = 0, pw = 0;
+          Object.values(this.els).forEach(e => { e.i = 0; e.vd = 0; e.p = 0 });
+          L.forEach(e => { if (e.t == 'bat') { const im = x[N + V.indexOf(e)]; e.i = e.flip ? im : -im; e.vd = e.v } else { e.vd = x[e.a] - x[e.b]; e.i = e.vd * gc(e); e.p = e.vd * e.i } });
+          V.forEach(e => { ib += Math.abs(e.i); pw += e.v * Math.abs(e.i) }); return { n: V.length, ib, pw }
+        },
+        out(p) { const r = this.solve(); r.st = !r.n ? 'ដាក់ថ្មជាមុន · Add a battery first' : r.ib > 50 ? '⚠ ឆ្លងផ្លូវខ្លី · Short circuit!' : r.ib < 1e-4 ? 'សៀគ្វីមិនទាន់បិទ · The loop is not closed' : '✓ សៀគ្វីបិទ · Circuit is closed'; return r },
+        res: o => [['សភាព · Status', o.st], ['ចរន្តពីថ្ម · Battery current', o.ib.toFixed(3) + ' A'], ['ថាមពលថ្ម · Battery power', o.pw.toFixed(2) + ' W']],
+        updSel() {
+          const E = this.els[this.sel], h = $('selp'); if (!h) return; if (!E) { h.innerHTML = ''; return }
+          const nm = { wire: 'ខ្សែ · Wire', bat: 'ថ្ម · Battery', res: 'ធន់ · Resistor', bulb: 'ចង្កៀង · Bulb', sw: 'ប៊ូតុង · Switch', amm: 'អំពែរម៉ែត · Ammeter', volt: 'វ៉ុលម៉ែត · Voltmeter' }[E.t];
+          h.innerHTML = `<div class="fx" style="font-size:15px">${nm}<small id="rd"></small></div>` + (['bat', 'res', 'bulb'].includes(E.t) ? `<div class="sl"><label>${E.t == 'bat' ? 'វ៉ុល · Voltage (V)' : 'ធន់ · Resistance (Ω)'} <b id="vv">${E.v}</b></label><input type="range" id="vs" min="1" max="${E.t == 'bat' ? 24 : 100}" value="${E.v}"></div>` : '') + (E.t == 'bat' || E.t == 'sw' ? `<button class="btn" id="tg" style="margin:8px 6px 0 0">${E.t == 'bat' ? 'ប្តូរបូល · Flip' : 'បើក/បិទ · Open / close'}</button>` : '') + `<button class="btn" id="dl" style="margin-top:8px">លុប · Delete</button>`
+        },
+        edgeAt(x, y) {
+          if (!this.lay) return null; const { s, ox, oy } = this.lay, C = this.C, R = this.R; let best = null, bd = .35 * s;
+          for (let r = 0; r < R; r++)for (let c = 0; c < C; c++) {
+            const n = r * C + c, x0 = ox + c * s, y0 = oy + r * s;
+            [[c < C - 1, n + 1, x0 + s, y0], [r < R - 1, n + C, x0, y0 + s]].forEach(([ok, m, x1, y1]) => { if (!ok) return; const d = Math.abs((x1 - x0) * (y0 - y) - (x0 - x) * (y1 - y0)) / s, u = ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / (s * s); if (u >= 0 && u <= 1 && d < bd) { bd = d; best = { a: n, b: m, key: n + '-' + m } } })
           }
-          g.strokeStyle = css('--ink'); ln(L - 14, my - 18, L + 14, my - 18); ln(L - 7, my + 18, L + 7, my + 18); g.fillStyle = css('--ink'); tx('+  ' + p.V + ' V', L + 34, my, 'left');
-          loops.forEach(([pts, I]) => { const len = plen(pts), n = Math.max(6, Math.round(len / 40)); for (let k = 0; k < n; k++) { const q = at(pts, (t * sp(I) + k * len / n) % len); dot(q[0], q[1], 4, css('--hot')) } });
-          if (!p.pm) { box(L + (R - L) * .3, ty, 64, 28, p.r1 + ' Ω'); box(L + (R - L) * .7, ty, 64, 28, p.r2 + ' Ω') }
-          else { const x1 = L + (R - L) * .4, x2 = L + (R - L) * .75; box(x1, my, 60, 28, p.r1 + ' Ω'); box(x2, my, 60, 28, p.r2 + ' Ω') }
+          return best
+        },
+        ptr(k, e) {
+          const ed = this.edgeAt(e.offsetX, e.offsetY); if (k == 'leave' || k == 'up') { this.dn = 0; if (k == 'leave') this.hov = null; return }
+          this.hov = ed; if (k == 'down') { this.dn = 1; this.last = null; if (!ed && this.tool == 'sel') { this.sel = null; this.updSel() } }
+          if (!ed || !this.dn || ed.key == this.last) return; if (k == 'move' && !['wire', 'del'].includes(this.tool)) return; this.last = ed.key;
+          const x = this.els[ed.key], T = this.tool;
+          if (T == 'sel') { this.sel = x ? ed.key : null; if (x && x.t == 'sw') x.on ^= 1 }
+          else if (T == 'del') { delete this.els[ed.key]; if (this.sel == ed.key) this.sel = null }
+          else this.els[ed.key] = { t: T, a: ed.a, b: ed.b, v: { bat: 9, res: 20, bulb: 10 }[T] || 0, flip: 0, on: 1 }, this.sel = ed.key;
+          this.updSel()
+        },
+        draw(p, t) {
+          const C = this.C, R = this.R, s = Math.min((W - 70) / (C - 1), (H - 70) / (R - 1)), ox = (W - s * (C - 1)) / 2, oy = (H - s * (R - 1)) / 2, NP = n => [ox + (n % C) * s, oy + Math.floor(n / C) * s], o = this.out(p); this.lay = { s, ox, oy };
+          const rk = JSON.stringify(this.res(o)); if (rk != this.rk) { this.rk = rk; results() }
+          const E = this.els[this.sel], rd = $('rd'); if (E && rd) rd.textContent = 'V = ' + Math.abs(E.vd).toFixed(2) + ' V · I = ' + Math.abs(E.i).toFixed(3) + ' A · P = ' + Math.abs(E.p).toFixed(2) + ' W';
+          g.fillStyle = css('--mut'); g.globalAlpha = .35; for (let r = 0; r < R; r++)for (let c = 0; c < C; c++)dot(ox + c * s, oy + r * s, 2.5, css('--mut')); g.globalAlpha = 1;
+          if (this.hov && this.tool != 'sel') { const a = NP(this.hov.a), b = NP(this.hov.b); g.strokeStyle = css('--acc'); g.globalAlpha = .3; g.lineWidth = 12; ln(a[0], a[1], b[0], b[1]); g.globalAlpha = 1 }
+          Object.entries(this.els).forEach(([k, e]) => {
+            const A = NP(e.a), B = NP(e.b), mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, ang = Math.atan2(B[1] - A[1], B[0] - A[0]), h = s / 2, u = s;
+            if (k == this.sel) { g.strokeStyle = css('--acc'); g.globalAlpha = .35; g.lineWidth = 14; ln(A[0], A[1], B[0], B[1]); g.globalAlpha = 1 }
+            g.lineWidth = 3; g.strokeStyle = g.fillStyle = css('--ink');
+            if (Math.abs(e.i) > 1e-4 && !(e.t == 'sw' && !e.on)) { const sp = Math.min(1.2, .1 + Math.abs(e.i) * .5) * Math.sign(e.i); for (let j = 0; j < 3; j++) { const f = (((t * sp + j / 3) % 1) + 1) % 1; dot(A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, 3.5, css('--hot')) } }
+            g.save(); g.translate(mx, my); g.rotate(ang); const Lh = (x1, x2) => { g.beginPath(); g.moveTo(x1, 0); g.lineTo(x2, 0); g.stroke() }; g.strokeStyle = css('--ink');
+            if (e.t == 'wire') Lh(-h, h);
+            else if (e.t == 'res') { Lh(-h, -.3 * u); Lh(.3 * u, h); g.fillStyle = css('--card'); g.fillRect(-.3 * u, -.12 * u, .6 * u, .24 * u); g.strokeRect(-.3 * u, -.12 * u, .6 * u, .24 * u) }
+            else if (e.t == 'bulb') {
+              Lh(-h, -.22 * u); Lh(.22 * u, h); const br = Math.min(1, e.p / 5); if (br > .01) { const gr = g.createRadialGradient(0, 0, 0, 0, 0, .75 * u); gr.addColorStop(0, `rgba(255,200,40,${.9 * br})`); gr.addColorStop(1, 'rgba(255,200,40,0)'); g.fillStyle = gr; g.fillRect(-.75 * u, -.75 * u, 1.5 * u, 1.5 * u) }
+              g.fillStyle = `rgba(255,214,64,${.15 + .85 * br})`; g.beginPath(); g.arc(0, 0, .22 * u, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-.15 * u, -.15 * u); g.lineTo(.15 * u, .15 * u); g.moveTo(-.15 * u, .15 * u); g.lineTo(.15 * u, -.15 * u); g.stroke()
+            }
+            else if (e.t == 'sw') { if (e.on) Lh(-h, h); else { Lh(-h, -.25 * u); Lh(.25 * u, h); g.beginPath(); g.moveTo(-.25 * u, 0); g.lineTo(.2 * u, -.28 * u); g.stroke() } dot(-.25 * u, 0, 3.5, css('--ink')); dot(.25 * u, 0, 3.5, css('--ink')) }
+            else if (e.t == 'bat') { const q = e.flip ? -1 : 1; Lh(-h, -.08 * u); Lh(.08 * u, h); g.lineWidth = 4; g.beginPath(); g.moveTo(q * .08 * u, -.3 * u); g.lineTo(q * .08 * u, .3 * u); g.stroke(); g.lineWidth = 3; g.beginPath(); g.moveTo(-q * .08 * u, -.16 * u); g.lineTo(-q * .08 * u, .16 * u); g.stroke() }
+            else { Lh(-h, -.22 * u); Lh(.22 * u, h); g.fillStyle = css('--card'); g.beginPath(); g.arc(0, 0, .22 * u, 0, 7); g.fill(); g.stroke() }
+            g.restore(); g.fillStyle = css('--ink'); const nx = -Math.sin(ang), ny = Math.cos(ang), lb = (z, off) => tx(z, mx + nx * off, my + ny * off, nx < -.5 ? 'right' : 'center');
+            if (e.t == 'amm' || e.t == 'volt') { tx(e.t == 'amm' ? 'A' : 'V', mx, my + 1); g.fillStyle = css('--hot'); lb(e.t == 'amm' ? Math.abs(e.i).toFixed(2) + ' A' : Math.abs(e.vd).toFixed(1) + ' V', .42 * s) }
+            if (e.t == 'bat') { const q = e.flip ? -1 : 1; g.fillStyle = css('--ink'); tx('+', mx - nx * .36 * s + q * .28 * s * Math.cos(ang), my - ny * .36 * s + q * .28 * s * Math.sin(ang)); g.fillStyle = css('--mut'); lb(e.v + ' V', .4 * s) }
+            if (e.t == 'res' || e.t == 'bulb') { g.fillStyle = css('--mut'); lb(e.v + ' Ω', e.t == 'bulb' ? .42 * s : .36 * s) }
+          });
+          g.fillStyle = css('--mut'); tx(W < 500 ? 'ជ្រើសផ្នែក ចុចលើខ្សែ · pick, then click' : 'ជ្រើសផ្នែក ហើយចុចលើខ្សែក្រឡា · pick a part, then click a grid line', W / 2, H - 14)
         }
       },
       {
@@ -473,13 +541,14 @@
       $('tabs').innerHTML = S.map((s, j) => s.grp == cur.grp ? `<button data-i="${j}" class="${j == i ? 'on' : ''}">${s.km} · ${s.en}</button>` : '').join('');
       $('fx').innerHTML = `${cur.fx}<small>${cur.fn}</small>`; $('tip').textContent = cur.tip;
       $('sl').innerHTML = cur.par.map(q => `<div class="sl"><label>${q[1]} <b id="v_${q[0]}">${q[5]}</b></label><input type="range" data-k="${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}" value="${q[5]}" aria-label="${q[1]}"></div>`).join('');
-      results()
+      $('ui').innerHTML = cur.ui || ''; if (cur.init) cur.init(); else results()
     }
     function results() { $('out').innerHTML = cur.res(cur.out(P)).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') }
     $('tabs').onclick = e => { const i = e.target.dataset.i; if (i != null) pick(+i) };
     $('grps').onclick = e => { const k = e.target.dataset.g; if (k) pick(S.findIndex(s => s.grp == k)) };
     $('sl').oninput = e => { const k = e.target.dataset.k; if (!k) return; P[k] = +e.target.value; $('v_' + k).textContent = P[k]; if (cur.id == 'proj' || cur.id == 'force') T = 0; results() };
     $('rs').onclick = () => T = 0;
+    ['down', 'move', 'up', 'leave'].forEach(k => cv.addEventListener('pointer' + k, e => { if (cur.ptr) cur.ptr(k, e) }));
     $('pz').onclick = () => { paused = !paused; $('pz').textContent = paused ? 'បន្ត · Resume' : 'ផ្អាក · Pause' };
     function frame(now) {
       requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!paused) T += dt; if (!W) return;
